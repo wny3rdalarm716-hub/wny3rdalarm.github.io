@@ -1,5 +1,10 @@
 [
   {
+    "type": "Fall",
+    "area": "Western New York",
+    "time": "2026-11-30T01:47:11-05:00"
+  },
+  {
     "type": "Multiple fall",
     "area": "Western New York",
     "time": "2026-11-29T23:58:35-05:00"
@@ -18,10 +23,5 @@
     "type": "Dificulty Breathing",
     "area": "Western New York",
     "time": "2026-11-29T19:55:36-05:00"
-  },
-  {
-    "type": "Diabetic not alart",
-    "area": "Western New York",
-    "time": "2026-11-29T19:30:20-05:00"
   }
 ]
