@@ -1,5 +1,10 @@
 [
   {
+    "type": "Near Syncope",
+    "area": "Western New York",
+    "time": "2026-11-29T21:12:38-05:00"
+  },
+  {
     "type": "Dificulty Breathing",
     "area": "Western New York",
     "time": "2026-11-29T19:55:36-05:00"
@@ -18,10 +23,5 @@
     "type": "Head Injury",
     "area": "Western New York",
     "time": "2026-11-29T18:00:50-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-11-29T16:28:03-05:00"
   }
 ]
