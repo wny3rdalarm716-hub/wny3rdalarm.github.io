@@ -1,5 +1,10 @@
 [
   {
+    "type": "Possible Stroke",
+    "area": "Western New York",
+    "time": "2026-11-30T18:07:00-05:00"
+  },
+  {
     "type": "ANKLE INJURY",
     "area": "Western New York",
     "time": "2026-11-30T17:00:22-05:00"
@@ -18,10 +23,5 @@
     "type": "Multiple fall",
     "area": "Western New York",
     "time": "2026-11-29T23:58:35-05:00"
-  },
-  {
-    "type": "Fall",
-    "area": "Western New York",
-    "time": "2026-11-29T22:04:04-05:00"
   }
 ]
