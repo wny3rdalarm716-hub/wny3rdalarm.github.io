@@ -1,5 +1,10 @@
 [
   {
+    "type": "FALL",
+    "area": "Western New York",
+    "time": "2026-12-01T11:01:51-05:00"
+  },
+  {
     "type": "FIRE ALARM",
     "area": "Western New York",
     "time": "2026-12-01T00:56:19-05:00"
@@ -18,10 +23,5 @@
     "type": "Fall",
     "area": "Western New York",
     "time": "2026-11-30T21:30:35-05:00"
-  },
-  {
-    "type": "Strider",
-    "area": "Western New York",
-    "time": "2026-11-30T21:27:17-05:00"
   }
 ]
