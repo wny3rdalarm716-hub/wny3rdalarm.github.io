@@ -1,27 +1,27 @@
 [
   {
+    "type": "Fall",
+    "area": "Western New York",
+    "time": "2026-12-02T21:32:33-05:00"
+  },
+  {
+    "type": "Elevated Heart Rate",
+    "area": "Western New York",
+    "time": "2026-12-02T21:17:31-05:00"
+  },
+  {
+    "type": "Possible Gas Leak",
+    "area": "Western New York",
+    "time": "2026-12-02T21:11:20-05:00"
+  },
+  {
+    "type": "Flu Like Symptoms",
+    "area": "Western New York",
+    "time": "2026-12-02T20:00:42-05:00"
+  },
+  {
     "type": "Abnormal Abs",
     "area": "Western New York",
     "time": "2026-12-02T19:19:38-05:00"
-  },
-  {
-    "type": "Co Detector",
-    "area": "Western New York",
-    "time": "2026-12-02T19:18:02-05:00"
-  },
-  {
-    "type": "Uncontrollable Bowl Moment",
-    "area": "Western New York",
-    "time": "2026-12-02T19:01:34-05:00"
-  },
-  {
-    "type": "Vehicle Fire",
-    "area": "Western New York",
-    "time": "2026-12-02T18:18:21-05:00"
-  },
-  {
-    "type": "Multiple Seizures",
-    "area": "Western New York",
-    "time": "2026-12-02T17:48:00-05:00"
   }
 ]
