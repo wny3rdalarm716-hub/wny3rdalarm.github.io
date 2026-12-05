@@ -1,27 +1,27 @@
 [
   {
+    "type": "Hand Pain",
+    "area": "Western New York",
+    "time": "2026-12-04T21:08:41-05:00"
+  },
+  {
     "type": "Fall",
     "area": "Western New York",
-    "time": "2026-12-04T16:35:28-05:00"
+    "time": "2026-12-04T21:02:20-05:00"
   },
   {
-    "type": "Transformer On Fire",
+    "type": "Fire Alarm",
     "area": "Western New York",
-    "time": "2026-12-04T15:41:33-05:00"
+    "time": "2026-12-04T20:45:14-05:00"
   },
   {
-    "type": "Dificulty Breathing",
+    "type": "General Weakness",
     "area": "Western New York",
-    "time": "2026-12-04T15:10:17-05:00"
+    "time": "2026-12-04T20:20:59-05:00"
   },
   {
-    "type": "Lift Assist",
+    "type": "Difficulty Breathing",
     "area": "Western New York",
-    "time": "2026-12-04T15:07:04-05:00"
-  },
-  {
-    "type": "Chest Pain",
-    "area": "Western New York",
-    "time": "2026-12-04T14:59:52-05:00"
+    "time": "2026-12-04T20:12:38-05:00"
   }
 ]
