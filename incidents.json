@@ -1,5 +1,10 @@
 [
   {
+    "type": "traffic stop",
+    "area": "Western New York",
+    "time": "2026-12-05T01:12:25-05:00"
+  },
+  {
     "type": "Hand Pain",
     "area": "Western New York",
     "time": "2026-12-04T21:08:41-05:00"
@@ -18,10 +23,5 @@
     "type": "General Weakness",
     "area": "Western New York",
     "time": "2026-12-04T20:20:59-05:00"
-  },
-  {
-    "type": "Difficulty Breathing",
-    "area": "Western New York",
-    "time": "2026-12-04T20:12:38-05:00"
   }
 ]
