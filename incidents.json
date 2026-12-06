@@ -1,5 +1,10 @@
 [
   {
+    "type": "Finger injury",
+    "area": "Western New York",
+    "time": "2026-12-06T11:53:03-05:00"
+  },
+  {
     "type": "Chest Pain",
     "area": "Western New York",
     "time": "2026-12-06T01:08:06-05:00"
@@ -18,10 +23,5 @@
     "type": "Lift Assist",
     "area": "Western New York",
     "time": "2026-12-05T23:53:04-05:00"
-  },
-  {
-    "type": "Ceiling collapse",
-    "area": "Western New York",
-    "time": "2026-12-05T23:32:55-05:00"
   }
 ]
