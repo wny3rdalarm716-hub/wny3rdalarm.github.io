@@ -1,27 +1,27 @@
 [
   {
-    "type": "ILL",
+    "type": "Chest Pain",
     "area": "Western New York",
-    "time": "2026-12-05T20:36:59-05:00"
+    "time": "2026-12-06T01:08:06-05:00"
   },
   {
-    "type": "Fall",
+    "type": "Traffic stop",
     "area": "Western New York",
-    "time": "2026-12-05T20:05:44-05:00"
+    "time": "2026-12-06T00:37:37-05:00"
   },
   {
-    "type": "Evaluation",
+    "type": "Difficulty Breathing",
     "area": "Western New York",
-    "time": "2026-12-05T18:39:45-05:00"
+    "time": "2026-12-06T00:07:54-05:00"
   },
   {
-    "type": "Transport",
+    "type": "Lift Assist",
     "area": "Western New York",
-    "time": "2026-12-05T18:04:17-05:00"
+    "time": "2026-12-05T23:53:04-05:00"
   },
   {
-    "type": "Fall",
+    "type": "Ceiling collapse",
     "area": "Western New York",
-    "time": "2026-12-05T17:57:03-05:00"
+    "time": "2026-12-05T23:32:55-05:00"
   }
 ]
