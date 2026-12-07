@@ -1,27 +1,27 @@
 [
   {
-    "type": "fall",
+    "type": "General Weakness",
     "area": "Western New York",
-    "time": "2026-12-07T00:21:26-05:00"
+    "time": "2026-12-07T16:01:21-05:00"
   },
   {
-    "type": "Pain",
+    "type": "Not Alert",
     "area": "Western New York",
-    "time": "2026-12-07T00:16:41-05:00"
+    "time": "2026-12-07T15:55:25-05:00"
   },
   {
-    "type": "Unknown Fire",
+    "type": "Infected Wound",
     "area": "Western New York",
-    "time": "2026-12-06T23:05:02-05:00"
+    "time": "2026-12-07T15:52:14-05:00"
   },
   {
-    "type": "Elevated Heart Rate",
+    "type": "Possible Co issue",
     "area": "Western New York",
-    "time": "2026-12-06T22:58:36-05:00"
+    "time": "2026-12-07T15:35:06-05:00"
   },
   {
-    "type": "Transformer Arcing",
+    "type": "Prolapse Hernia",
     "area": "Western New York",
-    "time": "2026-12-06T22:52:10-05:00"
+    "time": "2026-12-07T15:34:13-05:00"
   }
 ]
