@@ -1,27 +1,27 @@
 [
   {
-    "type": "Fall",
+    "type": "FALL",
     "area": "Western New York",
-    "time": "2026-12-08T19:31:01-05:00"
+    "time": "2026-12-10T00:06:54-05:00"
+  },
+  {
+    "type": "Not Alert",
+    "area": "Western New York",
+    "time": "2026-12-09T21:31:36-05:00"
+  },
+  {
+    "type": "fall",
+    "area": "Western New York",
+    "time": "2026-12-09T18:55:16-05:00"
+  },
+  {
+    "type": "TEST",
+    "area": "Western New York",
+    "time": "2026-12-09T16:52:37-05:00"
   },
   {
     "type": "Fall",
     "area": "Western New York",
-    "time": "2026-12-08T18:33:51-05:00"
-  },
-  {
-    "type": "Evaluation",
-    "area": "Western New York",
-    "time": "2026-12-08T17:45:38-05:00"
-  },
-  {
-    "type": "Dizzy",
-    "area": "Western New York",
-    "time": "2026-12-08T16:17:11-05:00"
-  },
-  {
-    "type": "Vomitimg Blood",
-    "area": "Western New York",
-    "time": "2026-12-08T15:23:33-05:00"
+    "time": "2026-12-09T16:46:15-05:00"
   }
 ]
