@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "engine-4-sunset",
+    "title": "Engine 4 at sunset",
+    "file": "lily-engine-4.jpg",
+    "credit": "Lily",
+    "department": null,
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "scranton-rescue-7",
+    "title": "Scranton Fire-Rescue — Rescue 7",
+    "file": "scranton-rescue-7.jpg",
+    "credit": "@wnyfirebuff",
+    "department": "Scranton Fire-Rescue",
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "fire-station-night",
+    "title": "Fire station at night",
+    "file": "fire-station-night.jpg",
+    "credit": "@wnyfirebuff",
+    "department": null,
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "rescue-truck-night",
+    "title": "Fire rescue at night",
+    "file": "rescue-truck-night.jpg",
+    "credit": "@wnyfirebuff",
+    "department": null,
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "hamburg-rescue-7",
+    "title": "Hamburg Volunteer Fire Department — Rescue 7",
+    "file": "blake-rescue7.png",
+    "credit": "Blake",
+    "department": "Hamburg Volunteer Fire Department",
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "hamburg-truck-6",
+    "title": "Hamburg Volunteer Fire Department — Truck 6",
+    "file": "blake-truck6.png",
+    "credit": "Blake",
+    "department": "Hamburg Volunteer Fire Department",
+    "published": "2026-12-11"
+  },
+  {
+    "slug": "southtowns-hazmat-203",
+    "title": "Southtowns HazMat Response Team — Unit 203",
+    "file": "blake-hazmat203.jpg",
+    "credit": "Blake",
+    "department": "Southtowns HazMat Response Team",
+    "published": "2026-12-11"
+  }
+]
