@@ -24,7 +24,7 @@
     const figure = document.createElement('figure'); figure.dataset.photoId = p.id;
     if (!isApp) { figure.className = 'card gallery-card'; figure.dataset.category = 'fire'; figure.dataset.photographer = 'blake'; }
     const button = document.createElement('button'); button.type = 'button'; button.className = isApp ? 'photo-open' : 'gallery-photo'; button.setAttribute('aria-label', `View ${p.title} photographed by Blake full screen`);
-    const image = document.createElement('img'); image.src = new URL('images/'+p.file, source).href; image.alt = p.alt; image.loading = 'lazy'; button.append(image);
+    const image = document.createElement('img'); image.src = new URL('images/'+p.file, source).href; image.alt = p.alt; image.loading = 'lazy'; image.decoding = 'async'; button.append(image);
     const caption = document.createElement('figcaption');
     if (isApp) {
       const title = document.createElement('b'); title.textContent = p.title;
