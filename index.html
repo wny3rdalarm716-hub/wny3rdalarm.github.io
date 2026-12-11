@@ -449,6 +449,7 @@ footer {
     <div class="eyebrow">Behind the Lens</div>
     <h2>📸 Photo Gallery</h2>
     <p><a href="galleries/fire-apparatus.html">Browse our fire apparatus photo gallery</a></p>
+    <p><a href="featured-department.html">Featured department: Hamburg Volunteer Fire Department</a> · <a href="changelog.html">Website changelog</a></p>
     <p><a href="apparatus-history.html">Explore the historic Western New York fire apparatus archive</a></p>
     <p><a href="galleries/hamburg-southtowns.html">Hamburg &amp; Southtowns fire apparatus photos</a> · <a href="galleries/fire-apparatus-guide.html">Fire apparatus identification guide</a> · <a href="#join">Join WNY 3RD ALARM</a></p>
     <p class="intro">Explore WNY 3RD ALARM photography. Search by department, apparatus, or photographer. You can also filter by category and click any photo to view it fullscreen.</p>
@@ -1451,6 +1452,21 @@ buttons.forEach(button => button.addEventListener("click", async () => {
     updateButtons();
   }
 }));
+</script>
+<script>
+// Share links for documented, published fire apparatus photographs.
+(() => {
+  const pages = {"lily-engine-4.jpg":"engine-4-sunset","scranton-rescue-7.jpg":"scranton-rescue-7","fire-station-night.jpg":"fire-station-night","rescue-truck-night.jpg":"rescue-truck-night","blake-rescue7.png":"hamburg-rescue-7","blake-truck6.png":"hamburg-truck-6","blake-hazmat203.jpg":"southtowns-hazmat-203"};
+  document.querySelectorAll('#photo-grid figure.gallery-card[data-category="fire"]').forEach(figure => {
+    const img = figure.querySelector('img'), caption = figure.querySelector('figcaption');
+    if (!img || !caption) return;
+    const file = new URL(img.getAttribute('src'),document.baseURI).pathname.split('/').pop();
+    if (!Object.prototype.hasOwnProperty.call(pages,file)) return;
+    const link = document.createElement('a'); link.href = 'photos/' + pages[file] + '.html';
+    link.textContent = 'View and share photograph'; link.style.display = 'block';
+    link.style.marginTop = '7px'; caption.after(link); link.style.fontSize = '13px';
+  });
+})();
 </script>
 </body>
 </html>
