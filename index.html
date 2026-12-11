@@ -448,6 +448,7 @@ footer {
   <div class="wrap">
     <div class="eyebrow">Behind the Lens</div>
     <h2>📸 Photo Gallery</h2>
+    <p><a href="department-directory.html">Department directory</a> · <a href="recent-photos.html">Recently added photos</a> · <a href="photo-request.html">Request a photograph</a></p>
     <p><a href="galleries/fire-apparatus.html">Browse our fire apparatus photo gallery</a></p>
     <p><a href="featured-department.html">Featured department: Hamburg Volunteer Fire Department</a> · <a href="changelog.html">Website changelog</a></p>
     <p><a href="apparatus-history.html">Explore the historic Western New York fire apparatus archive</a></p>
@@ -533,6 +534,7 @@ footer {
   </div>
 </section>
 
+<section id="recent-photos" aria-labelledby="recent-photos-heading"><div class="wrap"><div class="eyebrow">New in the archive</div><h2 id="recent-photos-heading">Recently added photos</h2><p class="intro">See our latest published individual photo pages. Publication dates do not indicate when the photographs were taken.</p><div class="grid" id="recent-home-grid"><div class="card"><a href="recent-photos.html">Explore the latest photographs</a></div></div><a class="btn" href="recent-photos.html">View recently added photos</a></div></section>
 <section id="stats" aria-labelledby="stats-heading">
   <div class="wrap">
     <div class="eyebrow">Our work in numbers</div>
@@ -1467,6 +1469,9 @@ buttons.forEach(button => button.addEventListener("click", async () => {
     link.style.marginTop = '7px'; caption.after(link); link.style.fontSize = '13px';
   });
 })();
+</script>
+<script>
+(async()=>{const grid=document.getElementById('recent-home-grid');if(!grid)return;try{const r=await fetch('photo-catalog.json',{cache:'no-cache'});if(!r.ok)return;const data=await r.json();if(!Array.isArray(data))return;const photos=data.filter(p=>p&&typeof p.title==='string'&&typeof p.credit==='string'&&/^[a-z0-9-]+$/.test(p.slug)&&/^[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp)$/i.test(p.file)&&/^\d{4}-\d{2}-\d{2}$/.test(p.published)).sort((a,b)=>b.published.localeCompare(a.published)).slice(0,3);if(!photos.length)return;const cards=photos.map(p=>{const f=document.createElement('figure');f.className='card gallery-card';const a=document.createElement('a');a.href='photos/'+p.slug+'.html';const img=document.createElement('img');img.src='images/'+p.file;img.alt=p.title;img.loading='lazy';img.decoding='async';img.style.cssText='display:block;width:100%;height:200px;object-fit:contain;background:#080809';a.append(img);const cap=document.createElement('figcaption');const title=document.createElement('strong');title.textContent=p.title;const credit=document.createElement('p');credit.textContent='Photo: '+p.credit;const link=document.createElement('a');link.href=a.href;link.textContent='View & share';cap.append(title,credit,link);f.append(a,cap);return f;});grid.replaceChildren(...cards);}catch(e){/* Keep archive link available. */}})();
 </script>
 </body>
 </html>
