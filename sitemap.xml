@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/</loc></url>
-  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/fire-apparatus.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/</loc>
+  </url>
+  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/fire-apparatus.html</loc>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/lily-engine-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/scranton-rescue-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/fire-station-night.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/rescue-truck-night.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/hamburg-southtowns.html</loc>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/blake-rescue7.png</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/blake-truck6.png</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/blake-hazmat203.jpg</image:loc></image:image>
+  </url>
+  <url><loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/fire-apparatus-guide.html</loc>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/lily-engine-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/blake-truck6.png</image:loc></image:image>
+  </url>
 </urlset>
