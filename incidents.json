@@ -1,5 +1,10 @@
 [
   {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-10T22:54:39-05:00"
+  },
+  {
     "type": "Difficulty Breathing",
     "area": "Western New York",
     "time": "2026-12-10T19:20:49-05:00"
@@ -18,10 +23,5 @@
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-10T17:01:03-05:00"
-  },
-  {
-    "type": "FALL",
-    "area": "Western New York",
-    "time": "2026-12-10T00:06:54-05:00"
   }
 ]
