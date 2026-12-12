@@ -2,6 +2,11 @@
   {
     "type": "Fire Alarm",
     "area": "Western New York",
+    "time": "2026-12-11T19:04:10-05:00"
+  },
+  {
+    "type": "Fire Alarm",
+    "area": "Western New York",
     "time": "2026-12-10T22:54:39-05:00"
   },
   {
@@ -18,10 +23,5 @@
     "type": "Co Detector",
     "area": "Western New York",
     "time": "2026-12-10T19:05:36-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-10T17:01:03-05:00"
   }
 ]
