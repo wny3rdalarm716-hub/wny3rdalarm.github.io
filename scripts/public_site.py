@@ -22,7 +22,7 @@ STATIC = {
     "photo-request.html": [], "photography-policy.html": [],
     "media-kit.html": ["lily-engine-4.jpg"], "join.html": [],
     "fire-history-resources.html": [],
-    "submit-photo.html": [], "department-spotlights.html": [], "buffalo-fire-history.html": [], "orchard-park-fire-history.html": [],
+    "submit-photo.html": [], "department-spotlights.html": [], "buffalo-fire-history.html": [], "orchard-park-fire-history.html": ["orchard-park-1937-buick.webp"],
 }
 
 def page_url(path):
