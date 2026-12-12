@@ -67,3 +67,20 @@ Please do not reproduce, redistribute, or remove watermarks without permission f
 ---
 
 WNY 3RD ALARM — Capturing the Action. Supporting Those Who Respond. 🚒
+
+---
+
+## Website maintenance dashboard
+
+Live workflow badges reflect GitHub Actions results on main; click a badge to inspect the latest runs. An unknown badge means the workflow has not reported a result yet. A passed check is not a guarantee of availability.
+
+| Maintenance task | Latest workflow status |
+| --- | --- |
+| Public photography checks | [![Public photography checks](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-site-check.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-site-check.yml) |
+| Image optimization candidates | [![Photo optimization](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/optimize-photos.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/optimize-photos.yml) |
+| Website change summaries | [![Website release notes](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-release-notes.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-release-notes.yml) |
+| Published archive verification | [![Published website verification](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/verify-public-deployment.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/verify-public-deployment.yml) |
+| Weekly recovery snapshots | [![Weekly recovery snapshots](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/website-backup.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/website-backup.yml) |
+| Search engine notifications | [![IndexNow](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/indexnow.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/indexnow.yml) |
+
+[All workflow runs](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions) · [Pull requests](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/pulls) · [Public website changelog](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/changelog.html) · [Maintenance instructions](scripts/PUBLIC-MAINTENANCE.md)
