@@ -17,7 +17,7 @@ STATIC = {
     "galleries/fire-apparatus.html": ["lily-engine-4.jpg", "scranton-rescue-7.jpg", "fire-station-night.jpg", "rescue-truck-night.jpg"],
     "galleries/hamburg-southtowns.html": ["blake-rescue7.png", "blake-truck6.png", "blake-hazmat203.jpg"],
     "galleries/fire-apparatus-guide.html": ["lily-engine-4.jpg", "blake-truck6.png"],
-    "links.html": [], "apparatus-history.html": [], "featured-department.html": [],
+    "links.html": [], "apparatus-history.html": ["hamburg-1927-federal.webp"], "featured-department.html": [],
     "changelog.html": [], "department-directory.html": [], "recent-photos.html": [],
     "photo-request.html": [], "photography-policy.html": [],
     "media-kit.html": ["lily-engine-4.jpg"], "join.html": [],
