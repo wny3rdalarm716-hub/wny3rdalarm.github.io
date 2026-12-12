@@ -1,74 +1,26 @@
-🚒 WNY 3RD ALARM | FIRE BUFFS
+# WNY 3RD ALARM
 
-Western New York Fire Photography & Incident Awareness
+**Capturing the Call. Preserving the Tradition.**
 
-Welcome to the official GitHub repository for WNY 3RD ALARM, a fire buffing and emergency photography group based in Western New York.
+Independent Western New York fire apparatus photography and public photography archives, with a focus on Buffalo, Hamburg and the Southtowns.
 
-Our mission is to document emergency apparatus, share photography, promote public safety awareness, and support our local first responders.
+[Visit the website](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/) · [Official links](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/links.html) · [Photography galleries](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/fire-apparatus.html) · [Join the group](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/#join) · [Contact](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/#contact)
 
----
+## Explore the archive
 
-🌐 Official Links
+- [Hamburg and Southtowns gallery](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/hamburg-southtowns.html)
+- [Department directory](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/department-directory.html)
+- [Recently added photographs and archive statistics](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/recent-photos.html)
+- [Apparatus history](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/apparatus-history.html)
+- [Photography policy and credits](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/photography-policy.html)
 
-- Website: "WNY 3RD ALARM" (https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/)
-- Link Hub: "All Our Links" (https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/links.html)
-- TikTok: "@wnyfirebuffs716" (https://www.tiktok.com/@wnyfirebuffs716)
-- Email: wny3rdalarm716@gmail.com
+## Website development
 
-📸 What We Do
+This repository contains the static public website and maintenance utilities. Public photography changes should preserve original photographs, credit photographers, and avoid publishing private information. Run `python3 scripts/public_site.py` and `python3 scripts/public_quality.py` before submitting changes. Use the issue templates for website bugs, corrections and suggestions. Do not include private information or credentials in issues.
 
-- 🚒 Fire apparatus photography
-- 📷 Emergency services photography
-- 🚨 Public safety awareness
-- 🌎 Western New York incident coverage
-- 🤝 Community engagement and first responder support
+[Website changelog](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/changelog.html) · [GitHub releases](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/releases) · [Release procedure](scripts/WEBSITE-RELEASES.md)
 
-👥 Our Leadership Team
-
-Name| Position
-Lily| Founder
-Tony| Admin for Technology
-Quinn| Admin
-
-💻 Website Features
-
-Our website includes:
-
-- Home and About Us
-- Photo Gallery
-- Public CAD Activity
-- Team Information
-- News and Announcements
-- Events
-- Membership Applications
-- Contact Information
-- Social Media Link Hub
-
-📋 Membership
-
-Interested in joining WNY 3RD ALARM?
-
-"Apply to Join Our Team" (https://docs.google.com/forms/d/e/1FAIpQLSeqiCS5AikqgerVpWIJvykKUWVPQ3TylJPDcVdXrD9cLMCrcA/viewform)
-
-⚠️ Disclaimer
-
-WNY 3RD ALARM is an independent fire buffing and photography organization. We are not a fire department, law enforcement agency, emergency medical service, or emergency dispatch center.
-
-Our website is not intended for emergency reporting or dispatch. For emergencies, call 911.
-
-Incident information, when published, is limited to appropriate public summaries. We respect the privacy and safety of emergency personnel and the public.
-
-© Photography & Credits
-
-All photographs remain the property of their respective photographers.
-
-Please do not reproduce, redistribute, or remove watermarks without permission from the copyright holder.
-
----
-
-WNY 3RD ALARM — Capturing the Action. Supporting Those Who Respond. 🚒
-
----
+WNY 3RD ALARM is not a fire department, emergency service, or dispatch authority. For emergencies, call 911. Photographs remain the property of their respective copyright holders.
 
 ## Website maintenance dashboard
 
@@ -84,3 +36,8 @@ Live workflow badges reflect GitHub Actions results on main; click a badge to in
 | Search engine notifications | [![IndexNow](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/indexnow.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/indexnow.yml) |
 
 [All workflow runs](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions) · [Pull requests](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/pulls) · [Public website changelog](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/changelog.html) · [Maintenance instructions](scripts/PUBLIC-MAINTENANCE.md)
+
+
+| Additional quality check | Status |
+| --- | --- |
+| Public SEO and privacy review | [![Public quality checks](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-quality.yml/badge.svg?branch=main)](https://github.com/wny3rdalarm716-hub/wny3rdalarm.github.io/actions/workflows/public-quality.yml) |

@@ -1,0 +1,23 @@
+name: Public SEO and privacy checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate sitemap and local photography links
+        run: python3 scripts/public_site.py
+      - name: Check metadata, privacy indicators and Python syntax
+        run: python3 scripts/public_quality.py
+      - name: Check archive statistics JavaScript syntax
+        run: node --check scripts/archive-stats.js
