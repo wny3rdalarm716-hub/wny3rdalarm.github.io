@@ -1,0 +1,7 @@
+# Public photography maintenance
+
+- Public photography checks run on pull requests and relevant main pushes. They validate canonical URLs, indexability, local archive links, photo image paths and sitemap coverage. They do not check emergency operations, external social logins, or staff pages.
+- Every check generates a sitemap candidate artifact. New share pages listed in photo-catalog.json are automatically included in the candidate. Run `python3 scripts/public_site.py --write` before committing catalog changes to publish the updated sitemap. Existing static public pages are explicitly listed in the script; add new public gallery/guide pages there when appropriate. This does not silently modify main or trigger another deployment.
+- IndexNow submits changed, eligible public pages only after verifying the live key and matching deployed HTML. Manual workflow dispatch submits the current public archive; do not run repeatedly without meaningful changes. A successful submission is not a guarantee of indexing. Deleted pages and external sites are not submitted by this implementation.
+- The weekly recovery snapshot is unchanged. All workflows use GitHub Actions. Check Actions for errors; a failed check does not block a direct push or the existing Pages deployment unless branch protection is separately configured.
+- No API credentials or private data are required. The IndexNow text file is the public ownership-verification token, not a login credential.
