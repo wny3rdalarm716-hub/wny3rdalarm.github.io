@@ -1,0 +1,29 @@
+name: Weekly website recovery snapshot
+on:
+  schedule:
+    - cron: '0 14 * * 6'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Create dated recovery ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          day=$(TZ=America/New_York date +%F)
+          ref="refs/heads/backup/$day"
+          existing=$(gh api "repos/$GH_REPO/git/matching-refs/heads/backup/$day" --jq ".[] | select(.ref == \"$ref\") | .object.sha")
+          if [ -n "$existing" ]; then
+            echo "Recovery branch already exists: $existing"
+            exit 0
+          fi
+          gh api --method POST "repos/$GH_REPO/git/refs" -f ref="$ref" -f sha="$sha" --jq '.ref + " " + .object.sha'
