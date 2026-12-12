@@ -6,6 +6,8 @@ Independent Western New York fire apparatus photography and public photography a
 
 [Visit the website](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/) · [Official links](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/links.html) · [Photography galleries](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/fire-apparatus.html) · [Join the group](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/#join) · [Contact](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/#contact)
 
+[Media kit](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/media-kit.html) · [Creative membership](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/join.html)
+
 ## Explore the archive
 
 - [Hamburg and Southtowns gallery](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/hamburg-southtowns.html)

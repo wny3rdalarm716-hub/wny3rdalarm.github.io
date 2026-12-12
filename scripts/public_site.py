@@ -20,6 +20,7 @@ STATIC = {
     "links.html": [], "apparatus-history.html": [], "featured-department.html": [],
     "changelog.html": [], "department-directory.html": [], "recent-photos.html": [],
     "photo-request.html": [], "photography-policy.html": [],
+    "media-kit.html": ["lily-engine-4.jpg"], "join.html": [],
 }
 
 def page_url(path):
