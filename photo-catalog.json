@@ -5,7 +5,8 @@
     "file": "lily-engine-4.jpg",
     "credit": "Lily",
     "department": null,
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "lily-engine-4-800.webp"
   },
   {
     "slug": "scranton-rescue-7",
@@ -13,7 +14,8 @@
     "file": "scranton-rescue-7.jpg",
     "credit": "@wnyfirebuff",
     "department": "Scranton Fire-Rescue",
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "scranton-rescue-7-800.webp"
   },
   {
     "slug": "fire-station-night",
@@ -21,7 +23,8 @@
     "file": "fire-station-night.jpg",
     "credit": "@wnyfirebuff",
     "department": null,
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "fire-station-night-800.webp"
   },
   {
     "slug": "rescue-truck-night",
@@ -29,7 +32,8 @@
     "file": "rescue-truck-night.jpg",
     "credit": "@wnyfirebuff",
     "department": null,
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "rescue-truck-night-800.webp"
   },
   {
     "slug": "hamburg-rescue-7",
@@ -37,7 +41,8 @@
     "file": "blake-rescue7.png",
     "credit": "Blake",
     "department": "Hamburg Volunteer Fire Department",
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "blake-rescue7-800.webp"
   },
   {
     "slug": "hamburg-truck-6",
@@ -45,7 +50,8 @@
     "file": "blake-truck6.png",
     "credit": "Blake",
     "department": "Hamburg Volunteer Fire Department",
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "blake-truck6-800.webp"
   },
   {
     "slug": "southtowns-hazmat-203",
@@ -53,6 +59,7 @@
     "file": "blake-hazmat203.jpg",
     "credit": "Blake",
     "department": "Southtowns HazMat Response Team",
-    "published": "2026-12-11"
+    "published": "2026-12-11",
+    "thumbnail": "blake-hazmat203-800.webp"
   }
 ]
