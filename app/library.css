@@ -1,0 +1,15 @@
+/* V3.2 additive photography toolkit, compatible with existing themes. */
+.v32-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:12px 0}
+.v32-photo{overflow:hidden;min-width:0;padding:0!important}
+.v32-photo img{width:100%;aspect-ratio:4/3;object-fit:contain;background:rgba(128,128,128,.08);display:block}
+.v32-photo-body{padding:14px;overflow-wrap:anywhere}
+.v32-photo-body h2{font-size:1.12rem;margin:0 0 8px}
+.v32-photo-body p{margin:6px 0}
+.v32-photo-body button{min-height:44px;max-width:100%;white-space:normal}
+.v32-photo-body button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}
+.v32-checks label{display:flex;align-items:flex-start;gap:10px;padding:9px 0;min-height:44px}
+.v32-checks input{width:auto;flex:none;margin-top:4px}
+#creator-progress{width:100%;accent-color:#e65952}
+#creator-credit{width:100%;resize:vertical}
+#library select,#creator select{max-width:100%}
+#library :is(button,a,input,select):focus-visible,#creator :is(button,a,input,select,textarea):focus-visible{outline:2px solid #60a5fa;outline-offset:3px}

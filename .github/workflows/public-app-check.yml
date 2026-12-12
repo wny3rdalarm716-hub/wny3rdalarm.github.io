@@ -1,0 +1,24 @@
+name: Public app checks
+on:
+  push:
+    branches: [main]
+    paths: ['app/**','scripts/check_app_public.py','.github/workflows/public-app-check.yml']
+  pull_request:
+    branches: [main]
+    paths: ['app/**','scripts/check_app_public.py','.github/workflows/public-app-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate app routing and cache
+        run: python3 scripts/check_app_public.py
+      - name: Check public app JavaScript syntax
+        run: |
+          for f in app/app.js app/library.js app/overhaul.js app/connectivity.js app/experience.js app/sw.js; do node --check "$f"; done

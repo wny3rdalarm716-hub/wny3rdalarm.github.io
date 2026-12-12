@@ -1,10 +1,11 @@
 /* Cache only app-owned static assets; never store incident or weather data. */
 importScripts('./notification-history.js?v=2.9');
-const APP_VERSION = '3.1';
-const CACHE = 'wny-app-static-v3.1';
+const APP_VERSION = '3.2';
+const CACHE = 'wny-app-static-v3.2';
 const STATIC_FILES = [
-  './overhaul.css?v=3.0', './overhaul.js?v=3.1', './offline.html', './performance.css?v=2.9', './photography.css?v=2.9', './experience.css?v=2.9', './experience.js?v=3.1', './app.css?v=2.4', './app.js?v=3.1',
-  './push.js?v=2.9', './connectivity.css?v=2.9', './connectivity.js?v=3.1', './notification-history.js?v=2.9', './manifest.webmanifest', './icons/icon-192.png',
+  './library.css?v=3.2', './library.js?v=3.2',
+  './overhaul.css?v=3.0', './overhaul.js?v=3.2', './offline.html', './performance.css?v=2.9', './photography.css?v=2.9', './experience.css?v=2.9', './experience.js?v=3.2', './app.css?v=2.4', './app.js?v=3.2',
+  './push.js?v=2.9', './connectivity.css?v=2.9', './connectivity.js?v=3.2', './notification-history.js?v=2.9', './manifest.webmanifest', './icons/icon-192.png',
   './icons/icon-512.png', './icons/icon-180.png'
 ];
 const scope = self.registration.scope;

@@ -41,3 +41,9 @@ V2.3.1: accepts Firebase Console notification payloads and data-only test pushes
 
 ## V2.4 admin patch
 See ADMIN-SETUP.md. Admin Firebase project is separate from existing photo voting and messaging. The original reviewed JSON remains unchanged. Admin publications appear under Historical summaries; only broad categories after a 24-hour review hold and independent approval. The patch does not enable remote sending.
+
+## V3.2 — Photo library and creator toolkit
+- Separate public archive browser reads the website's already-published photo catalog on demand. Search, sort and filter by public photographer credit or named department. Saved archive slugs are device-local and separate from app gallery favorites.
+- Creator checklist stores only five boolean values. The credit builder uses public catalog entries and offers copying without publishing anything. No accounts, new permissions, uploads or notification changes.
+- Updated home shortcuts, release center, version checks and offline photo preparation guidance. The app shell still needs internet; offline fallback is available after service worker installation. Weather, incident and staff data remain network-only.
+- Validate with `python3 scripts/check_app_public.py` and `node --check app/library.js`. Real installed-device testing is still required.
