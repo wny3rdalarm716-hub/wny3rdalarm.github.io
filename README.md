@@ -10,6 +10,8 @@ Independent Western New York fire apparatus photography and public photography a
 
 ## Explore the archive
 
+- [Western New York fire history resources](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/fire-history-resources.html)
+
 - [Hamburg and Southtowns gallery](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/galleries/hamburg-southtowns.html)
 - [Department directory](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/department-directory.html)
 - [Recently added photographs and archive statistics](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/recent-photos.html)
