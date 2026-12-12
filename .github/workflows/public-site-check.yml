@@ -1,0 +1,44 @@
+name: Public photography checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'links.html'
+      - 'photos/**'
+      - 'galleries/**'
+      - 'images/**'
+      - 'photo-catalog.json'
+      - 'sitemap.xml'
+      - 'scripts/public_site.py'
+      - '.github/workflows/public-site-check.yml'
+      - 'department-directory.html'
+      - 'recent-photos.html'
+      - 'photo-request.html'
+      - 'featured-department.html'
+      - 'apparatus-history.html'
+      - 'photography-policy.html'
+      - 'changelog.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate local public pages and generate sitemap candidate
+        run: python3 scripts/public_site.py --output /tmp/sitemap-generated.xml
+      - name: Preserve generated sitemap for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-public-sitemap
+          path: /tmp/sitemap-generated.xml
+          if-no-files-found: ignore
+          retention-days: 7
