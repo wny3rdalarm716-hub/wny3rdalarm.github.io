@@ -8,6 +8,8 @@ Independent Western New York fire apparatus photography and public photography a
 
 [Media kit](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/media-kit.html) · [Creative membership](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/join.html)
 
+[Submit existing photography](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/submit-photo.html) · [Department spotlight series](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/department-spotlights.html)
+
 ## Explore the archive
 
 - [Western New York fire history resources](https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/fire-history-resources.html)

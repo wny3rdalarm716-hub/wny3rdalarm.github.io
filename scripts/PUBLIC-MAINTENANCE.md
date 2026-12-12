@@ -14,3 +14,9 @@
 4. Published website verification checks public archive HTTP responses, image URLs, sitemap and branded 404 daily and on successful Pages workflow completion when GitHub emits that event. It is a post-deployment check, not an enforcement gate.
 5. For mandatory pre-merge enforcement, a repository administrator must configure a main branch rule requiring pull requests and the validate status check. This change does not alter permissions or GitHub Pages settings. Direct pushes are not blocked by these workflows alone.
 6. Use the README dashboard to review Actions results. The initial check badges may be unknown until each workflow runs.
+
+## Community archive
+
+- Photo submission inquiries open the user's own email app. No website upload, public queue, database or automatic publication. Review rights, safe provenance, privacy, metadata, captions and credit before adding anything to the public catalog. For young contributors, a parent or guardian handles correspondence and submissions.
+- Spotlight pages are manually reviewed. Add a source-linked page, add its entry to department-spotlights.json and the archive index, and register it in public_site.py. Run public_site.py --write and check_community_archive.py. Never imply an affiliation or use operational incident data.
+- Public SEO and privacy checks now run weekly as well as on pushes and pull requests, validating spotlight links and the submission flow; no write permission or automatic publishing is added.

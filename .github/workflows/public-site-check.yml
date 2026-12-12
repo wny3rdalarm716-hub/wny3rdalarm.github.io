@@ -21,6 +21,13 @@ on:
       - 'apparatus-history.html'
       - 'photography-policy.html'
       - 'changelog.html'
+      - 'submit-photo.html'
+      - 'department-spotlights.html'
+      - 'department-spotlights.json'
+      - 'buffalo-fire-history.html'
+      - 'orchard-park-fire-history.html'
+      - 'scripts/photo-submission.js'
+      - 'scripts/check_community_archive.py'
   workflow_dispatch:
 permissions:
   contents: read

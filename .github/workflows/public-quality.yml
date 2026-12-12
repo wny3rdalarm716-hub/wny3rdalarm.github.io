@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '15 14 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,4 +22,8 @@ jobs:
       - name: Check metadata, privacy indicators and Python syntax
         run: python3 scripts/public_quality.py
       - name: Check archive statistics JavaScript syntax
-        run: node --check scripts/archive-stats.js
+        run: |
+          node --check scripts/archive-stats.js
+          node --check scripts/photo-submission.js
+      - name: Validate community submissions and reviewed spotlight archive
+        run: python3 scripts/check_community_archive.py

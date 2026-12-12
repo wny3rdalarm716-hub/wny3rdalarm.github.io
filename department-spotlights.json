@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "buffalo-fire-history",
+    "title": "Buffalo Fire Department history",
+    "description": "Historic apparatus and the William S. Grattan fireboat",
+    "source": "https://www.loc.gov/pictures/item/ny2056/",
+    "label": "Historical feature",
+    "published": "2026-12-12"
+  },
+  {
+    "slug": "orchard-park-fire-history",
+    "title": "Orchard Park Fire Company history",
+    "description": "Two preserved entries from the Southtowns historical archive",
+    "source": "https://www.orchardparkfire.com/history",
+    "label": "Historical feature",
+    "published": "2026-12-12"
+  },
+  {
+    "slug": "featured-department",
+    "title": "Hamburg Volunteer Fire Department",
+    "description": "Previously published photographic feature",
+    "source": null,
+    "label": "Archived feature",
+    "published": "2026-12-11"
+  }
+]
