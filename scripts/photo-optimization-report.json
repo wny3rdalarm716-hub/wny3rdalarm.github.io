@@ -1,0 +1,80 @@
+[
+  {
+    "original": "lily-engine-4.jpg",
+    "variant": "lily-engine-4-800.webp",
+    "original_bytes": 2493838,
+    "optimized_bytes": 96794
+  },
+  {
+    "original": "lily-engine-4.jpg",
+    "variant": "lily-engine-4-1600.webp",
+    "original_bytes": 2493838,
+    "optimized_bytes": 215518
+  },
+  {
+    "original": "scranton-rescue-7.jpg",
+    "variant": "scranton-rescue-7-800.webp",
+    "original_bytes": 254527,
+    "optimized_bytes": 41316
+  },
+  {
+    "original": "scranton-rescue-7.jpg",
+    "variant": "scranton-rescue-7-1600.webp",
+    "original_bytes": 254527,
+    "optimized_bytes": 110068
+  },
+  {
+    "original": "fire-station-night.jpg",
+    "variant": "fire-station-night-800.webp",
+    "original_bytes": 1601593,
+    "optimized_bytes": 27320
+  },
+  {
+    "original": "fire-station-night.jpg",
+    "variant": "fire-station-night-1600.webp",
+    "original_bytes": 1601593,
+    "optimized_bytes": 80944
+  },
+  {
+    "original": "rescue-truck-night.jpg",
+    "variant": "rescue-truck-night-800.webp",
+    "original_bytes": 1715011,
+    "optimized_bytes": 49822
+  },
+  {
+    "original": "rescue-truck-night.jpg",
+    "variant": "rescue-truck-night-1600.webp",
+    "original_bytes": 1715011,
+    "optimized_bytes": 154026
+  },
+  {
+    "original": "blake-rescue7.png",
+    "variant": "blake-rescue7-800.webp",
+    "original_bytes": 3039114,
+    "optimized_bytes": 124914
+  },
+  {
+    "original": "blake-rescue7.png",
+    "variant": "blake-rescue7-1600.webp",
+    "original_bytes": 3039114,
+    "optimized_bytes": 378208
+  },
+  {
+    "original": "blake-truck6.png",
+    "variant": "blake-truck6-800.webp",
+    "original_bytes": 3383647,
+    "optimized_bytes": 142134
+  },
+  {
+    "original": "blake-truck6.png",
+    "variant": "blake-truck6-1600.webp",
+    "original_bytes": 3383647,
+    "optimized_bytes": 462200
+  },
+  {
+    "original": "blake-hazmat203.jpg",
+    "variant": "blake-hazmat203-800.webp",
+    "original_bytes": 252422,
+    "optimized_bytes": 106806
+  }
+]

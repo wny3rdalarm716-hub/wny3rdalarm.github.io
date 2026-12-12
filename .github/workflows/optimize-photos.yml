@@ -1,0 +1,35 @@
+name: Optimize public archive photographs
+on:
+  push:
+    branches: [maintenance-2026-12-12]
+    paths:
+      - '.github/workflows/optimize-photos.yml'
+      - 'scripts/optimize_public_photos.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    if: github.ref == 'refs/heads/maintenance-2026-12-12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate and validate smaller derivatives
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/optimize_public_photos.py
+          git diff --check
+      - name: Commit derivatives to review branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- images/optimized scripts/photo-optimization-report.json index.html department-directory.html recent-photos.html featured-department.html galleries/fire-apparatus.html galleries/hamburg-southtowns.html galleries/fire-apparatus-guide.html photos/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Generate smaller public archive WebP variants"
+          git push origin HEAD:refs/heads/maintenance-2026-12-12
