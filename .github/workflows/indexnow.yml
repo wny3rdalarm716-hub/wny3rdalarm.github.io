@@ -1,0 +1,48 @@
+name: IndexNow public photography
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'links.html'
+      - 'photos/**'
+      - 'galleries/**'
+      - 'images/**'
+      - 'photo-catalog.json'
+      - 'sitemap.xml'
+      - 'department-directory.html'
+      - 'recent-photos.html'
+      - 'photo-request.html'
+      - 'featured-department.html'
+      - 'apparatus-history.html'
+      - 'photography-policy.html'
+      - 'changelog.html'
+      - 'f79a6e18d2c54b63903a8c4de15b72f0.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-public-main
+  cancel-in-progress: false
+jobs:
+  submit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Submit verified public changes only
+        env:
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = workflow_dispatch ]; then
+            python3 scripts/indexnow_public.py --all
+          else
+            python3 scripts/indexnow_public.py --before "$BEFORE"
+          fi
