@@ -5,3 +5,12 @@
 - IndexNow submits changed, eligible public pages only after verifying the live key and matching deployed HTML. Manual workflow dispatch submits the current public archive; do not run repeatedly without meaningful changes. A successful submission is not a guarantee of indexing. Deleted pages and external sites are not submitted by this implementation.
 - The weekly recovery snapshot is unchanged. All workflows use GitHub Actions. Check Actions for errors; a failed check does not block a direct push or the existing Pages deployment unless branch protection is separately configured.
 - No API credentials or private data are required. The IndexNow text file is the public ownership-verification token, not a login credential.
+
+## Review and release workflow
+
+1. Use a feature branch and pull request for public website updates. Wait for Public photography checks / validate to pass; review the photo optimization artifact, if present.
+2. The photo optimization workflow runs on public archive changes and can be dispatched manually. It generates smaller WebP derivatives and a binary patch containing proposed public HTML, catalog, and sitemap changes. Originals are retained. Apply the reviewed patch on a feature branch (from the matching commit) using git apply --check followed by git apply; review and commit before merge. The workflow does not publish or push generated files by itself.
+3. Automatic website release notes produces a Markdown artifact and Actions summary for pull requests and main changes. The public changelog remains editorially reviewed; summaries do not publish private commit messages or claim live deployment.
+4. Published website verification checks public archive HTTP responses, image URLs, sitemap and branded 404 daily and on successful Pages workflow completion when GitHub emits that event. It is a post-deployment check, not an enforcement gate.
+5. For mandatory pre-merge enforcement, a repository administrator must configure a main branch rule requiring pull requests and the validate status check. This change does not alter permissions or GitHub Pages settings. Direct pushes are not blocked by these workflows alone.
+6. Use the README dashboard to review Actions results. The initial check badges may be unknown until each workflow runs.
