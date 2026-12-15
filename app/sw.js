@@ -1,7 +1,7 @@
 /* Cache only app-owned static assets; never store incident or weather data. */
 importScripts('./notification-history.js?v=2.9');
 const APP_VERSION = '3.3';
-const CACHE = 'wny-app-static-v3.3-r2';
+const CACHE = 'wny-app-static-v3.3-r3';
 const STATIC_FILES = [
   './history.js?v=3.3',
   './library.css?v=3.3', './library.js?v=3.3',
