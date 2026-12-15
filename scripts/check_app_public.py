@@ -19,7 +19,7 @@ sw=(ROOT/"sw.js").read_text()
 version=re.search(r"const PAGE_VERSION = '([^']+)'",app).group(1)
 assert f"const APP_VERSION = '{version}'" in sw
 assert f"wny-app-static-v{version}" in sw
-for screen in ("library","creator"):
+for screen in ("library","creator","history"):
     assert screen in doc.ids and re.search(r"['\"]"+screen+r"['\"]",app), f"Missing route {screen}"
 for asset in doc.assets:
     if not asset.startswith(("https://","http://")):
@@ -30,7 +30,10 @@ for asset in re.findall(r"'(\./[^']+)'",sw.split("const scope")[0]):
 library=(ROOT/"library.js").read_text()
 for id_ in set(re.findall(r"\$\('([^']+)'\)",library)):
     assert id_ in doc.ids, f"Missing toolkit DOM ID {id_}"
-for asset in ("library.js","library.css","app.js","overhaul.js","connectivity.js","experience.js"):
+history=(ROOT/"history.js").read_text()
+for id_ in set(re.findall(r"\$\('([^']+)'\)",history)):
+    assert id_ in doc.ids, f"Missing history DOM ID {id_}"
+for asset in ("library.js","library.css","app.js","overhaul.js","connectivity.js","experience.js","history.js"):
     assert f"{asset}?v={version}" in doc.assets, f"Stale page asset version: {asset}"
     assert f"./{asset}?v={version}" in sw, f"Stale worker asset version: {asset}"
 print(f"App {version}: route IDs, static assets and worker version verified.")
