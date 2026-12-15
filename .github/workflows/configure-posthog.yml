@@ -1,0 +1,32 @@
+name: Generate public PostHog configuration
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  configure:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate static analytics configuration
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ vars.POSTHOG_PROJECT_TOKEN }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: python3 scripts/generate-posthog-config.py
+      - name: Commit only the generated public configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- scripts/posthog-config.json
+          if git diff --cached --quiet; then
+            echo 'Configuration already current.'
+          else
+            git commit -m 'Generate public PostHog configuration'
+            git push origin HEAD:main
+          fi
