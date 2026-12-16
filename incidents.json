@@ -1,27 +1,27 @@
 [
   {
+    "type": "Preliminary Assignment",
+    "area": "Western New York",
+    "time": "2026-12-15T21:14:30-05:00"
+  },
+  {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-15T18:20:07-05:00"
+  },
+  {
+    "type": "Co Detector",
+    "area": "Western New York",
+    "time": "2026-12-15T15:15:03-05:00"
+  },
+  {
+    "type": "Oder of Smoke",
+    "area": "Western New York",
+    "time": "2026-12-15T14:42:43-05:00"
+  },
+  {
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-12T19:57:04-05:00"
-  },
-  {
-    "type": "Pedastrian Struck",
-    "area": "Western New York",
-    "time": "2026-12-12T17:49:16-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-11T19:04:10-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-10T22:54:39-05:00"
-  },
-  {
-    "type": "Difficulty Breathing",
-    "area": "Western New York",
-    "time": "2026-12-10T19:20:49-05:00"
   }
 ]
