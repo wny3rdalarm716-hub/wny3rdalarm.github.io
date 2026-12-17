@@ -16,7 +16,7 @@ READ = VIEW | HISTORY
 CHAT = READ | SEND | ATTACH
 ACCESS_ROLES = ["WNY Member", "WNY Leadership"]
 # Job titles have zero server-wide permissions; selected channels grant scoped access.
-ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Photo Editor","WNY History Team","WNY Social Media","WNY Contributor"]
+ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Social Media","WNY Contributor"]
 # Top-to-bottom display order; all roles keep their existing permissions.
 ROLE_STYLE = {
     "WNY Founder": 0xE74C3C,
@@ -25,8 +25,6 @@ ROLE_STYLE = {
     "WNY Leadership": 0x9B59B6,
     "WNY Moderator": 0xF1C40F,
     "WNY Photographer": 0x2ECC71,
-    "WNY Photo Editor": 0x1ABC9C,
-    "WNY History Team": 0xB08968,
     "WNY Social Media": 0xE91E63,
     "WNY Contributor": 0x95A5A6,
     "WNY Member": 0x607D8B,
@@ -175,14 +173,13 @@ def run():
             if name == "announcements":
                 grants["WNY Social Media"] = CHAT
             if name == "team-general":
-                for title in ("WNY Photographer", "WNY Photo Editor", "WNY History Team",
+                for title in ("WNY Photographer",
                               "WNY Social Media", "WNY Contributor"):
                     grants[title] = CHAT
             if name in ("photo-gallery", "photo-of-the-week"):
-                for title in ("WNY Photographer", "WNY Photo Editor", "WNY Contributor"):
+                for title in ("WNY Photographer", "WNY Contributor"):
                     grants[title] = CHAT
             if name == "fire-history":
-                grants["WNY History Team"] = CHAT
                 grants["WNY Photographer"] = CHAT
         elif name == "moderation":
             grants["WNY Moderator"] = CHAT | MANAGE_MESSAGES
