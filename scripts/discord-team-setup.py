@@ -20,7 +20,7 @@ PLAN = {
         ("announcements", "Official group updates; no live dispatch alerts.", True),
     ],
     "WNY | Photography": [
-        ("general", "Private team discussion.", False),
+        ("team-general", "Private team discussion.", False),
         ("photo-gallery", "Permission-cleared, non-emergency apparatus photography.", False),
         ("fire-history", "Historical research and credited archival images.", False),
         ("photo-of-the-week", "Team photo selections and attribution.", False),
