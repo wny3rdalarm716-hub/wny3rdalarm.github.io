@@ -11,10 +11,11 @@ TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
 GUILD = os.environ.get("DISCORD_GUILD_ID", "")
 APPLY = os.environ.get("DISCORD_APPLY") == "true"
 VIEW, SEND, HISTORY, ATTACH = 1024, 2048, 65536, 32768
+MANAGE_MESSAGES = 1 << 13
 READ = VIEW | HISTORY
 CHAT = READ | SEND | ATTACH
 ACCESS_ROLES = ["WNY Member", "WNY Leadership"]
-# Job titles are optional labels only; they grant no additional permissions.
+# Job titles have zero server-wide permissions; selected channels grant scoped access.
 ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Photo Editor","WNY History Team","WNY Social Media","WNY Contributor"]
 # Top-to-bottom display order; all roles keep their existing permissions.
 ROLE_STYLE = {
@@ -166,7 +167,38 @@ def run():
                                     SEND if readonly else 0))
         result.append(overwrite(role_map["WNY Leadership"], 0, CHAT))
         return result
-    # Compare all existing permissions before any writes; no automatic edits to existing objects.
+    # Explicit per-channel access. No server-wide administrative privileges.
+    def channel_perms(name, staff, readonly):
+        grants = {r: CHAT for r in ("WNY Founder", "WNY Admin", "WNY Technology Admin")}
+        if not staff:
+            grants["WNY Moderator"] = (READ if readonly else CHAT) | MANAGE_MESSAGES
+            if name == "announcements":
+                grants["WNY Social Media"] = CHAT
+            if name == "team-general":
+                for title in ("WNY Photographer", "WNY Photo Editor", "WNY History Team",
+                              "WNY Social Media", "WNY Contributor"):
+                    grants[title] = CHAT
+            if name in ("photo-gallery", "photo-of-the-week"):
+                for title in ("WNY Photographer", "WNY Photo Editor", "WNY Contributor"):
+                    grants[title] = CHAT
+            if name == "fire-history":
+                grants["WNY History Team"] = CHAT
+                grants["WNY Photographer"] = CHAT
+        elif name == "moderation":
+            grants["WNY Moderator"] = CHAT | MANAGE_MESSAGES
+        result = perms(staff, readonly)
+        for title, allowed in grants.items():
+            result.append(overwrite(role_map[title], 0, allowed,
+                                    SEND if readonly and not (allowed & SEND) else 0))
+        return result
+
+    def known_channel_permissions(existing, name, staff, readonly):
+        if same_permissions(existing, perms(staff, readonly)):
+            return True
+        return (all(role_map.values()) and
+                same_permissions(existing, channel_perms(name, staff, readonly)))
+
+    # Only migrate exact original or already-configured permissions; preserve custom changes.
     def same_permissions(existing, expected):
         def norm(a):
             return sorted((str(x["id"]), int(x["type"]), int(x.get("allow","0")), int(x.get("deny","0"))) for x in a)
@@ -179,7 +211,7 @@ def run():
                 raise RuntimeError("Existing category permissions differ; review manually: " + cat)
             for name, _, readonly in children:
                 old = one(channels, name)
-                if old and not same_permissions(old, perms(staff, readonly)):
+                if old and not known_channel_permissions(old, name, staff, readonly):
                     raise RuntimeError("Existing channel permissions differ; review manually: " + name)
     for name in ROLE_NAMES:
         if role_map[name]:
@@ -198,9 +230,22 @@ def run():
         for name, topic, readonly in children:
             old_ch = one(channels, name)
             print("Keep channel:" if old_ch else "Create private channel:", name)
-            if APPLY and not old_ch:
-                api("POST", base + "/channels", {"name":name,"type":0,"parent_id":cat_id,
-                    "topic":topic,"permission_overwrites":perms(staff, readonly),"nsfw":False})
+            print("Planned channel permissions:", name)
+            if APPLY:
+                expected = channel_perms(name, staff, readonly)
+                if not old_ch:
+                    api("POST", base + "/channels", {"name":name,"type":0,"parent_id":cat_id,
+                        "topic":topic,"permission_overwrites":expected,"nsfw":False})
+                elif not same_permissions(old_ch, expected):
+                    api("PATCH", "/channels/" + old_ch["id"], {"permission_overwrites":expected})
+    if APPLY:
+        actual = api("GET", base + "/channels")
+        for cat, children in PLAN.items():
+            for name, _, readonly in children:
+                found = one(actual, name)
+                if not found or not same_permissions(found, channel_perms(name, cat.endswith("Leadership"), readonly)):
+                    raise RuntimeError("Channel permission verification failed: " + name)
+        print("Verified scoped permissions on all planned channels.")
     style_roles(base, api("GET", base + "/roles") if APPLY else roles)
     print("Setup completed." if APPLY else "Preview completed; no Discord changes made.")
     print("Existing server settings untouched; owner must review private access and manually assign roles.")
