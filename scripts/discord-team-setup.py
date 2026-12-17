@@ -13,7 +13,9 @@ APPLY = os.environ.get("DISCORD_APPLY") == "true"
 VIEW, SEND, HISTORY, ATTACH = 1024, 2048, 65536, 32768
 READ = VIEW | HISTORY
 CHAT = READ | SEND | ATTACH
-ROLE_NAMES = ["WNY Member", "WNY Leadership"]
+ACCESS_ROLES = ["WNY Member", "WNY Leadership"]
+# Job titles are optional labels only; they grant no additional permissions.
+ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Photo Editor","WNY History Team","WNY Social Media","WNY Contributor"]
 PLAN = {
     "WNY | Information": [
         ("rules", "Respect everyone; no personal addresses, private information, harassment, or live emergency-scene coordination.", True),
@@ -110,7 +112,7 @@ def run():
         existing = one(channels, cat)
         staff = cat.endswith("Leadership")
         if existing:
-            if any(v is None for v in role_map.values()) or not same_permissions(existing, perms(staff)):
+            if any(role_map[name] is None for name in ACCESS_ROLES) or not same_permissions(existing, perms(staff)):
                 raise RuntimeError("Existing category permissions differ; review manually: " + cat)
             for name, _, readonly in children:
                 old = one(channels, name)
