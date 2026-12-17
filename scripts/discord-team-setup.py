@@ -58,6 +58,9 @@ PLAN = {
         ("photo-of-the-week", "Team photo selections and attribution.", False),
         ("photo-submissions", "Share approved photos with photographer credit and permission; no patient images or private information.", False),
         ("team-suggestions", "Ideas for recruitment, photography, website features and group improvements.", False),
+        ("social-media-stats", "Daily public follower totals for official WNY 3RD ALARM social accounts.", True),
+        ("recruitment", "Team recruitment ideas and approved outreach; do not share personal applicant information.", False),
+        ("bot-commands", "Use WNY bot slash commands here. No private data or emergency coordination.", False),
     ],
     "WNY | Leadership": [
         ("leadership-chat", "Private leadership planning.", False),
@@ -209,6 +212,15 @@ def run():
         elif name == "moderation":
             grants["WNY Moderator"] = CHAT | MANAGE_MESSAGES
         result = perms(staff, readonly)
+        if name in ("social-media-stats", "bot-commands"):
+            result[1] = overwrite(bot["id"], 1, VIEW | SEND | (1 << 14))
+        if name == "bot-commands":
+            # Allow application commands for existing team access roles only.
+            for entry in result:
+                if entry["id"] in (role_map["WNY Member"], role_map["WNY Leadership"]):
+                    entry["allow"] = str(int(entry["allow"]) | (1 << 31))
+            for title in grants:
+                grants[title] |= 1 << 31
         for title, allowed in grants.items():
             result.append(overwrite(role_map[title], 0, allowed,
                                     SEND if readonly and not (allowed & SEND) else 0))
