@@ -12,12 +12,28 @@ GUILD = os.environ.get("DISCORD_GUILD_ID", "")
 APPLY = os.environ.get("DISCORD_APPLY") == "true"
 VIEW, SEND, HISTORY, ATTACH = 1024, 2048, 65536, 32768
 MANAGE_MESSAGES = 1 << 13
+MANAGE_CHANNELS = 1 << 4
+MODERATE_MEMBERS = 1 << 40
+EMBED_LINKS = 1 << 14
 READ = VIEW | HISTORY
 CHAT = READ | SEND | ATTACH
 ACCESS_ROLES = ["WNY Member", "WNY Leadership"]
-# Job titles have zero server-wide permissions; selected channels grant scoped access.
+# Role-level permissions complement private channel overwrites.
 ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Social Media","WNY Contributor"]
-# Top-to-bottom display order; all roles keep their existing permissions.
+# Server-wide role settings. View Channel is intentionally not granted globally.
+# No Administrator, Manage Roles, mass mentions, or server management grants.
+ROLE_PERMISSIONS = {
+    "WNY Founder": SEND | HISTORY | ATTACH | EMBED_LINKS | MANAGE_CHANNELS | MANAGE_MESSAGES | MODERATE_MEMBERS,
+    "WNY Admin": SEND | HISTORY | ATTACH | EMBED_LINKS | MANAGE_CHANNELS | MANAGE_MESSAGES | MODERATE_MEMBERS,
+    "WNY Technology Admin": SEND | HISTORY | ATTACH | EMBED_LINKS | MANAGE_CHANNELS,
+    "WNY Leadership": SEND | HISTORY | ATTACH | EMBED_LINKS,
+    "WNY Moderator": SEND | HISTORY | ATTACH | MANAGE_MESSAGES | MODERATE_MEMBERS,
+    "WNY Photographer": SEND | HISTORY | ATTACH | EMBED_LINKS,
+    "WNY Social Media": SEND | HISTORY | ATTACH | EMBED_LINKS,
+    "WNY Contributor": SEND | HISTORY | ATTACH,
+    "WNY Member": SEND | HISTORY,
+}
+# Top-to-bottom display order.
 ROLE_STYLE = {
     "WNY Founder": 0xE74C3C,
     "WNY Admin": 0xE67E22,
@@ -81,14 +97,14 @@ def overwrite(target, kind, allow, deny=0):
     return {"id": target, "type": kind, "allow": str(allow), "deny": str(deny)}
 
 def style_roles(base, roles):
-    # Only edit the explicitly named, permission-neutral team roles.
+    # Only edit the explicitly named team roles.
     found = {name: one(roles, name) for name in ROLE_STYLE}
     for name, color in ROLE_STYLE.items():
         role = found[name]
         if not role:
             print("Style new role:", name, "color #" + format(color, "06X"), "separate display")
             continue
-        if role.get("managed") or int(role.get("permissions", "0")) != 0:
+        if role.get("managed") or int(role.get("permissions", "0")) not in (0, ROLE_PERMISSIONS[name]):
             raise RuntimeError("Role needs manual review: " + name)
         colors = role.get("colors") or {}
         if colors.get("primary_color", role.get("color")) != color or not role.get("hoist"):
@@ -145,7 +161,7 @@ def run():
     role_map = {}
     for name in ROLE_NAMES:
         old = one(roles, name)
-        if old and (old.get("managed") or int(old.get("permissions", "0")) != 0 or old.get("mentionable")):
+        if old and (old.get("managed") or int(old.get("permissions", "0")) not in (0, ROLE_PERMISSIONS[name]) or old.get("mentionable")):
             raise RuntimeError("Existing role needs manual review: " + name)
         role_map[name] = old["id"] if old else None
     # Existing names are never overwritten. Stop on category/name collisions.
@@ -243,6 +259,25 @@ def run():
                 if not found or not same_permissions(found, channel_perms(name, cat.endswith("Leadership"), readonly)):
                     raise RuntimeError("Channel permission verification failed: " + name)
         print("Verified scoped permissions on all planned channels.")
+    # Apply role-level settings only after channel privacy has been verified.
+    current_roles = api("GET", base + "/roles") if APPLY else roles
+    for name, expected in ROLE_PERMISSIONS.items():
+        role = one(current_roles, name)
+        if role and (role.get("managed") or role.get("mentionable") or int(role.get("permissions", "0")) not in (0, expected)):
+            raise RuntimeError("Role permissions need manual review: " + name)
+        if not role or int(role.get("permissions", "0")) != expected:
+            print("Update server role permissions:", name, str(expected))
+            if APPLY:
+                api("PATCH", base + "/roles/" + role["id"], {"permissions": str(expected)})
+        else:
+            print("Keep server role permissions:", name, str(expected))
+    if APPLY:
+        actual_roles = api("GET", base + "/roles")
+        for name, expected in ROLE_PERMISSIONS.items():
+            role = one(actual_roles, name)
+            if not role or int(role.get("permissions", "0")) != expected:
+                raise RuntimeError("Server role permission verification failed: " + name)
+        print("Verified server-wide permissions for all nine team roles.")
     style_roles(base, api("GET", base + "/roles") if APPLY else roles)
     print("Setup completed." if APPLY else "Preview completed; no Discord changes made.")
     print("Existing server settings untouched; owner must review private access and manually assign roles.")
