@@ -14,6 +14,8 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMG = "http://www.google.com/schemas/sitemap-image/1.1"
 STATIC = {
     "index.html": [],
+    "galleries/buffalo.html": ["lily-engine-4.jpg"],
+    "galleries/armor.html": ["fire-station-night.jpg"],
     "galleries/fire-apparatus.html": ["lily-engine-4.jpg", "scranton-rescue-7.jpg", "fire-station-night.jpg", "rescue-truck-night.jpg"],
     "galleries/hamburg-southtowns.html": ["blake-rescue7.png", "blake-truck6.png", "blake-hazmat203.jpg"],
     "galleries/fire-apparatus-guide.html": ["lily-engine-4.jpg", "blake-truck6.png"],

@@ -18,6 +18,8 @@ pages = [
     ROOT / "recent-photos.html",
     ROOT / "featured-department.html",
     ROOT / "galleries" / "fire-apparatus.html",
+    ROOT / "galleries" / "buffalo.html",
+    ROOT / "galleries" / "armor.html",
     ROOT / "galleries" / "hamburg-southtowns.html",
     ROOT / "galleries" / "fire-apparatus-guide.html",
 ] + [ROOT / "photos" / (p["slug"] + ".html") for p in CATALOG]
