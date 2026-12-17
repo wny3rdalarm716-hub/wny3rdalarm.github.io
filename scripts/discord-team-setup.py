@@ -1,0 +1,149 @@
+"""Manual, additive Discord setup. No messages/member lists or tokens in logs."""
+import json
+import os
+import re
+import sys
+import time
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
+TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
+GUILD = os.environ.get("DISCORD_GUILD_ID", "")
+APPLY = os.environ.get("DISCORD_APPLY") == "true"
+VIEW, SEND, HISTORY, ATTACH = 1024, 2048, 65536, 32768
+INVITE, EVERYONE, WEBHOOK, THREADS = 1, 131072, 536870912, 34359738368 + 68719476736
+READ = VIEW | HISTORY
+CHAT = READ | SEND | ATTACH
+ROLE_NAMES = ["WNY Member", "WNY Leadership"]
+PLAN = {
+    "WNY | Information": [
+        ("rules", "Respect everyone; no personal addresses, private information, harassment, or live emergency-scene coordination.", True),
+        ("announcements", "Official group updates; no live dispatch alerts.", True),
+    ],
+    "WNY | Photography": [
+        ("general", "Private team discussion.", False),
+        ("photo-gallery", "Permission-cleared, non-emergency apparatus photography.", False),
+        ("fire-history", "Historical research and credited archival images.", False),
+        ("photo-of-the-week", "Team photo selections and attribution.", False),
+    ],
+    "WNY | Leadership": [
+        ("leadership-chat", "Private leadership planning.", False),
+        ("content-planning", "Social media drafts and publishing calendar.", False),
+        ("website-updates", "Website and app maintenance.", False),
+        ("moderation", "Report concerns to trusted moderators; avoid sharing sensitive personal details.", False),
+    ],
+}
+
+def api(method, path, body=None):
+    data = None if body is None else json.dumps(body).encode()
+    req = Request("https://discord.com/api/v10" + path, data=data, method=method,
+                  headers={"Authorization": "Bot " + TOKEN, "Content-Type": "application/json",
+                           "User-Agent": "DiscordBot (https://github.com/wny3rdalarm716-hub, 1.0)",
+                           "X-Audit-Log-Reason": "WNY private team setup"})
+    for _ in range(4):
+        try:
+            with urlopen(req, timeout=20) as response:
+                raw = response.read()
+                return json.loads(raw) if raw else None
+        except HTTPError as err:
+            if err.code == 429:
+                wait = float(json.loads(err.read()).get("retry_after", 2))
+                if wait > 30:
+                    raise RuntimeError("Rate limit too long; retry later.") from None
+                time.sleep(max(1, wait))
+                continue
+            raise RuntimeError("Discord HTTP " + str(err.code) + "; check bot authorization and permissions.") from None
+        except URLError:
+            raise RuntimeError("Discord connection failed; no automatic mutation retry.") from None
+    raise RuntimeError("Discord rate limit; retry later.")
+
+def one(items, name):
+    matches = [x for x in items if x.get("name") == name]
+    if len(matches) > 1:
+        raise RuntimeError("Duplicate existing name; review manually: " + name)
+    return matches[0] if matches else None
+
+def overwrite(target, kind, allow, deny=0):
+    return {"id": target, "type": kind, "allow": str(allow), "deny": str(deny)}
+
+def run():
+    if not TOKEN or not re.fullmatch(r"[0-9]{17,20}", GUILD):
+        raise RuntimeError("Set DISCORD_BOT_TOKEN and DISCORD_GUILD_ID as repository secrets.")
+    base = "/guilds/" + GUILD
+    bot = api("GET", "/users/@me")
+    guild = api("GET", base)
+    normalized = re.sub(r"[^a-z0-9]", "", guild["name"].lower())
+    if "wny3rdalarm" not in normalized:
+        raise RuntimeError("Server name does not match WNY 3RD ALARM; stop.")
+    if "DISCOVERABLE" in guild.get("features", []):
+        raise RuntimeError("Server is discoverable; review privacy before setup.")
+    roles = api("GET", base + "/roles")
+    channels = api("GET", base + "/channels")
+    role_map = {}
+    for name in ROLE_NAMES:
+        old = one(roles, name)
+        if old and (old.get("managed") or int(old.get("permissions", "0")) != 0 or old.get("mentionable")):
+            raise RuntimeError("Existing role needs manual review: " + name)
+        role_map[name] = old["id"] if old else None
+    # Existing names are never overwritten. Stop on category/name collisions.
+    for cat, children in PLAN.items():
+        old = one(channels, cat)
+        if old and old.get("type") != 4:
+            raise RuntimeError("Existing category name conflict: " + cat)
+        for name, _, _ in children:
+            existing = one(channels, name)
+            if existing and (not old or existing.get("parent_id") != old["id"] or existing.get("type") != 0):
+                raise RuntimeError("Existing channel name conflict: " + name)
+    def perms(staff, readonly=False):
+        result = [overwrite(GUILD, 0, 0, VIEW),
+                  overwrite(bot["id"], 1, VIEW)]
+        if not staff:
+            result.append(overwrite(role_map["WNY Member"], 0, READ if readonly else CHAT,
+                                    INVITE | EVERYONE | WEBHOOK | THREADS | (SEND if readonly else 0)))
+        result.append(overwrite(role_map["WNY Leadership"], 0, CHAT,
+                                INVITE | EVERYONE | WEBHOOK | THREADS))
+        return result
+    # Compare all existing permissions before any writes; no automatic edits to existing objects.
+    def same_permissions(existing, expected):
+        def norm(a):
+            return sorted((str(x["id"]), int(x["type"]), int(x.get("allow","0")), int(x.get("deny","0"))) for x in a)
+        return norm(existing.get("permission_overwrites", [])) == norm(expected)
+    for cat, children in PLAN.items():
+        existing = one(channels, cat)
+        staff = cat.endswith("Leadership")
+        if existing:
+            if any(v is None for v in role_map.values()) or not same_permissions(existing, perms(staff)):
+                raise RuntimeError("Existing category permissions differ; review manually: " + cat)
+            for name, _, readonly in children:
+                old = one(channels, name)
+                if old and not same_permissions(old, perms(staff, readonly)):
+                    raise RuntimeError("Existing channel permissions differ; review manually: " + name)
+    for name in ROLE_NAMES:
+        if role_map[name]:
+            print("Keep role:", name)
+        else:
+            print("Create role:", name)
+            if APPLY:
+                role_map[name] = api("POST", base + "/roles", {"name": name, "permissions": "0", "mentionable": False})["id"]
+    for cat, children in PLAN.items():
+        old = one(channels, cat)
+        print("Keep category:" if old else "Create private category:", cat)
+        staff = cat.endswith("Leadership")
+        cat_id = old["id"] if old else None
+        if APPLY and not old:
+            cat_id = api("POST", base + "/channels", {"name":cat,"type":4,"permission_overwrites":perms(staff)})["id"]
+        for name, topic, readonly in children:
+            old_ch = one(channels, name)
+            print("Keep channel:" if old_ch else "Create private channel:", name)
+            if APPLY and not old_ch:
+                api("POST", base + "/channels", {"name":name,"type":0,"parent_id":cat_id,
+                    "topic":topic,"permission_overwrites":perms(staff, readonly),"nsfw":False})
+    print("Setup completed." if APPLY else "Preview completed; no Discord changes made.")
+    print("Existing server settings untouched; owner must review private access and manually assign roles.")
+
+if __name__ == "__main__":
+    try:
+        run()
+    except (RuntimeError, ValueError, KeyError, TypeError) as error:
+        print("Setup stopped:", str(error) if isinstance(error, RuntimeError) else "Unexpected Discord response; review setup.")
+        sys.exit(1)
