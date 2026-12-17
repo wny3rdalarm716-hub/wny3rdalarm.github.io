@@ -526,6 +526,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
     <p class="gallery-empty" id="gallery-empty" role="status" hidden>No matching photos. Try a different search or change your filters.</p>
     <div class="grid gallery-grid" id="photo-grid">
+      <figure class="card gallery-card" data-category="fire" data-photographer="tony"><button type="button" class="gallery-photo" aria-label="View Hamburg Volunteer Fire Department — Rescue 7, December 16, 2026 fullscreen"><img src="images/hamburg-rescue-7-2026-12-16.webp" alt="Hamburg Volunteer Fire Department — Rescue 7, December 16, 2026" loading="lazy" decoding="async" width="1536" height="865"></button><figcaption>Hamburg Volunteer Fire Department — Rescue 7, December 16, 2026 | Photo: @wnyfirebuff | WNY 3RD ALARM</figcaption></figure>
       <figure class="card gallery-card" data-category="fire" data-photographer="tony">
         <button type="button" class="gallery-photo" aria-label="View Scranton Fire-Rescue Rescue 7 photographed at sunset fullscreen">
           <picture><source type="image/webp" srcset="images/optimized/scranton-rescue-7-800.webp 800w, images/optimized/scranton-rescue-7-1600.webp 1536w" sizes="(max-width: 480px) 92vw, (max-width: 760px) 45vw, 350px"><img src="images/scranton-rescue-7.jpg" alt="Scranton Fire-Rescue Rescue 7 photographed at sunset" loading="lazy" decoding="async"></picture>
@@ -1511,7 +1512,7 @@ buttons.forEach(button => button.addEventListener("click", async () => {
 <script>
 // Share links for documented, published fire apparatus photographs.
 (() => {
-  const pages = {"lily-engine-4.jpg":"engine-4-sunset","scranton-rescue-7.jpg":"scranton-rescue-7","fire-station-night.jpg":"fire-station-night","rescue-truck-night.jpg":"rescue-truck-night","blake-rescue7.png":"hamburg-rescue-7","blake-truck6.png":"hamburg-truck-6","blake-hazmat203.jpg":"southtowns-hazmat-203"};
+  const pages = {"lily-engine-4.jpg":"engine-4-sunset","scranton-rescue-7.jpg":"scranton-rescue-7","fire-station-night.jpg":"fire-station-night","rescue-truck-night.jpg":"rescue-truck-night","hamburg-rescue-7-2026-12-16.webp":"hamburg-rescue-7-2026-12-16","blake-rescue7.png":"hamburg-rescue-7","blake-truck6.png":"hamburg-truck-6","blake-hazmat203.jpg":"southtowns-hazmat-203"};
   document.querySelectorAll('#photo-grid figure.gallery-card[data-category="fire"]').forEach(figure => {
     const img = figure.querySelector('img'), caption = figure.querySelector('figcaption');
     if (!img || !caption) return;
