@@ -11,7 +11,6 @@ TOKEN = os.environ.get("DISCORD_BOT_TOKEN", "")
 GUILD = os.environ.get("DISCORD_GUILD_ID", "")
 APPLY = os.environ.get("DISCORD_APPLY") == "true"
 VIEW, SEND, HISTORY, ATTACH = 1024, 2048, 65536, 32768
-INVITE, EVERYONE, WEBHOOK, THREADS = 1, 131072, 536870912, 34359738368 + 68719476736
 READ = VIEW | HISTORY
 CHAT = READ | SEND | ATTACH
 ROLE_NAMES = ["WNY Member", "WNY Leadership"]
@@ -99,9 +98,8 @@ def run():
                   overwrite(bot["id"], 1, VIEW)]
         if not staff:
             result.append(overwrite(role_map["WNY Member"], 0, READ if readonly else CHAT,
-                                    INVITE | EVERYONE | WEBHOOK | THREADS | (SEND if readonly else 0)))
-        result.append(overwrite(role_map["WNY Leadership"], 0, CHAT,
-                                INVITE | EVERYONE | WEBHOOK | THREADS))
+                                    SEND if readonly else 0))
+        result.append(overwrite(role_map["WNY Leadership"], 0, CHAT))
         return result
     # Compare all existing permissions before any writes; no automatic edits to existing objects.
     def same_permissions(existing, expected):
