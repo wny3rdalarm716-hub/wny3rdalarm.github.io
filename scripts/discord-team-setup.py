@@ -16,6 +16,20 @@ CHAT = READ | SEND | ATTACH
 ACCESS_ROLES = ["WNY Member", "WNY Leadership"]
 # Job titles are optional labels only; they grant no additional permissions.
 ROLE_NAMES = ACCESS_ROLES + ["WNY Founder","WNY Admin","WNY Technology Admin","WNY Moderator","WNY Photographer","WNY Photo Editor","WNY History Team","WNY Social Media","WNY Contributor"]
+# Top-to-bottom display order; all roles keep their existing permissions.
+ROLE_STYLE = {
+    "WNY Founder": 0xE74C3C,
+    "WNY Admin": 0xE67E22,
+    "WNY Technology Admin": 0x3498DB,
+    "WNY Leadership": 0x9B59B6,
+    "WNY Moderator": 0xF1C40F,
+    "WNY Photographer": 0x2ECC71,
+    "WNY Photo Editor": 0x1ABC9C,
+    "WNY History Team": 0xB08968,
+    "WNY Social Media": 0xE91E63,
+    "WNY Contributor": 0x95A5A6,
+    "WNY Member": 0x607D8B,
+}
 PLAN = {
     "WNY | Information": [
         ("rules", "Respect everyone; no personal addresses, private information, harassment, or live emergency-scene coordination.", True),
@@ -66,6 +80,55 @@ def one(items, name):
 
 def overwrite(target, kind, allow, deny=0):
     return {"id": target, "type": kind, "allow": str(allow), "deny": str(deny)}
+
+def style_roles(base, roles):
+    # Only edit the explicitly named, permission-neutral team roles.
+    found = {name: one(roles, name) for name in ROLE_STYLE}
+    for name, color in ROLE_STYLE.items():
+        role = found[name]
+        if not role:
+            print("Style new role:", name, "color #" + format(color, "06X"), "separate display")
+            continue
+        if role.get("managed") or int(role.get("permissions", "0")) != 0:
+            raise RuntimeError("Role needs manual review: " + name)
+        colors = role.get("colors") or {}
+        if colors.get("primary_color", role.get("color")) != color or not role.get("hoist"):
+            print("Style role:", name, "color #" + format(color, "06X"), "separate display")
+            if APPLY:
+                api("PATCH", base + "/roles/" + role["id"], {
+                    "colors": {"primary_color": color, "secondary_color": None, "tertiary_color": None},
+                    "hoist": True,
+                })
+        else:
+            print("Keep role style:", name)
+    print("Proposed top-to-bottom role order:", " > ".join(ROLE_STYLE))
+    if not APPLY:
+        return
+    # Reorder only a contiguous block of our roles; never cross an unrelated role.
+    current = api("GET", base + "/roles")
+    ordered = sorted(current, key=lambda x: (int(x["position"]), -int(x["id"])), reverse=True)
+    ids = {one(current, name)["id"] for name in ROLE_STYLE}
+    indexes = [i for i, role in enumerate(ordered) if role["id"] in ids]
+    if len(indexes) != len(ROLE_STYLE) or max(indexes)-min(indexes)+1 != len(indexes):
+        print("Role ordering skipped: unrelated roles are interspersed; review order manually.")
+        return
+    block = [ordered[i] for i in indexes]
+    slots = [int(role["position"]) for role in block]
+    if len(set(slots)) != len(slots) or min(slots) < 1 or any(
+        int(role["position"]) in slots for role in ordered if role["id"] not in ids
+    ):
+        print("Role ordering skipped: ambiguous Discord role positions; review order manually.")
+        return
+    desired = [one(current, name) for name in ROLE_STYLE]
+    if [role["id"] for role in block] != [role["id"] for role in desired]:
+        api("PATCH", base + "/roles", [
+            {"id": role["id"], "position": pos} for role, pos in zip(desired, slots)
+        ])
+    actual = api("GET", base + "/roles")
+    actual = sorted(actual, key=lambda x: (int(x["position"]), -int(x["id"])), reverse=True)
+    actual_names = [role["name"] for role in actual if role["id"] in ids]
+    print("Verified role order:" if actual_names == list(ROLE_STYLE) else "Role order differs; review manually:",
+          " > ".join(actual_names))
 
 def run():
     if not TOKEN or not re.fullmatch(r"[0-9]{17,20}", GUILD):
@@ -124,7 +187,7 @@ def run():
         else:
             print("Create role:", name)
             if APPLY:
-                role_map[name] = api("POST", base + "/roles", {"name": name, "permissions": "0", "mentionable": False})["id"]
+                role_map[name] = api("POST", base + "/roles", {"name": name, "permissions": "0", "mentionable": False, "colors": {"primary_color": ROLE_STYLE[name]}, "hoist": True})["id"]
     for cat, children in PLAN.items():
         old = one(channels, cat)
         print("Keep category:" if old else "Create private category:", cat)
@@ -138,6 +201,7 @@ def run():
             if APPLY and not old_ch:
                 api("POST", base + "/channels", {"name":name,"type":0,"parent_id":cat_id,
                     "topic":topic,"permission_overwrites":perms(staff, readonly),"nsfw":False})
+    style_roles(base, api("GET", base + "/roles") if APPLY else roles)
     print("Setup completed." if APPLY else "Preview completed; no Discord changes made.")
     print("Existing server settings untouched; owner must review private access and manually assign roles.")
 
