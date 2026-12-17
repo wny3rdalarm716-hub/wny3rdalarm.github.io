@@ -1,0 +1,26 @@
+name: WNY Discord social stats
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/discord-public-stats.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wny-discord-social-stats
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check
+        run: python3 -m py_compile scripts/discord-team-setup.py scripts/discord-stats-post.py scripts/discord-online.py
+      - name: Post daily social snapshot
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          DISCORD_APPLY: 'true'
+        run: python3 scripts/discord-stats-post.py
