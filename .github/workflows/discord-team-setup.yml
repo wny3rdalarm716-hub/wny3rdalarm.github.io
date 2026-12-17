@@ -1,0 +1,31 @@
+name: WNY Discord team setup
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Create the proposed roles and channels (unchecked = preview only)"
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: discord-team-setup
+  cancel-in-progress: false
+jobs:
+  setup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Syntax check
+        run: python3 -m py_compile scripts/discord-team-setup.py
+      - name: Preview or apply team setup
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          DISCORD_APPLY: ${{ inputs.apply }}
+        run: python3 scripts/discord-team-setup.py
