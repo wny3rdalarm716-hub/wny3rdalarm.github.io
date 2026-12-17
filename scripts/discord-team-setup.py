@@ -49,17 +49,22 @@ PLAN = {
     "WNY | Information": [
         ("rules", "Respect everyone; no personal addresses, private information, harassment, or live emergency-scene coordination.", True),
         ("announcements", "Official group updates; no live dispatch alerts.", True),
+        ("welcome-and-resources", "Private team orientation, photography guidelines and official website: https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/", True),
     ],
     "WNY | Photography": [
         ("team-general", "Private team discussion.", False),
         ("photo-gallery", "Permission-cleared, non-emergency apparatus photography.", False),
         ("fire-history", "Historical research and credited archival images.", False),
         ("photo-of-the-week", "Team photo selections and attribution.", False),
+        ("photo-submissions", "Share approved photos with photographer credit and permission; no patient images or private information.", False),
+        ("team-suggestions", "Ideas for recruitment, photography, website features and group improvements.", False),
     ],
     "WNY | Leadership": [
         ("leadership-chat", "Private leadership planning.", False),
         ("content-planning", "Social media drafts and publishing calendar.", False),
         ("website-updates", "Website and app maintenance.", False),
+        ("meeting-notes", "Leadership decisions, meeting summaries and agreed priorities.", False),
+        ("project-tracker", "Track approved tasks, owners, progress and blockers without sharing personal information.", False),
         ("moderation", "Report concerns to trusted moderators; avoid sharing sensitive personal details.", False),
     ],
 }
@@ -192,7 +197,7 @@ def run():
                 for title in ("WNY Photographer",
                               "WNY Social Media", "WNY Contributor"):
                     grants[title] = CHAT
-            if name in ("photo-gallery", "photo-of-the-week"):
+            if name in ("photo-gallery", "photo-of-the-week", "photo-submissions"):
                 for title in ("WNY Photographer", "WNY Contributor"):
                     grants[title] = CHAT
             if name == "fire-history":
