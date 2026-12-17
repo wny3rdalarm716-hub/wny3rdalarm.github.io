@@ -164,10 +164,14 @@ def run():
     roles = api("GET", base + "/roles")
     channels = api("GET", base + "/channels")
     role_map = {}
+    original_role_permissions = {}
     for name in ROLE_NAMES:
         old = one(roles, name)
-        if old and (old.get("managed") or int(old.get("permissions", "0")) not in (0, ROLE_PERMISSIONS[name]) or old.get("mentionable")):
-            raise RuntimeError("Existing role needs manual review: " + name)
+        if old and old.get("managed"):
+            raise RuntimeError("Existing role is integration-managed; review manually: " + name)
+        if old:
+            original_role_permissions[name] = int(old.get("permissions", "0"))
+            print("Preserve existing role permissions:", name)
         role_map[name] = old["id"] if old else None
     # Existing names are never overwritten. Stop on category/name collisions.
     for cat, children in PLAN.items():
@@ -266,8 +270,11 @@ def run():
         print("Verified scoped permissions on all planned channels.")
     # Apply role-level settings only after channel privacy has been verified.
     current_roles = api("GET", base + "/roles") if APPLY else roles
-    for name, expected in ROLE_PERMISSIONS.items():
+    expected_role_permissions = {**ROLE_PERMISSIONS, **original_role_permissions}
+    for name, expected in expected_role_permissions.items():
         role = one(current_roles, name)
+        if name in original_role_permissions:
+            continue
         if role and (role.get("managed") or role.get("mentionable") or int(role.get("permissions", "0")) not in (0, expected)):
             raise RuntimeError("Role permissions need manual review: " + name)
         if not role or int(role.get("permissions", "0")) != expected:
@@ -278,12 +285,15 @@ def run():
             print("Keep server role permissions:", name, str(expected))
     if APPLY:
         actual_roles = api("GET", base + "/roles")
-        for name, expected in ROLE_PERMISSIONS.items():
+        for name, expected in expected_role_permissions.items():
             role = one(actual_roles, name)
             if not role or int(role.get("permissions", "0")) != expected:
                 raise RuntimeError("Server role permission verification failed: " + name)
-        print("Verified server-wide permissions for all nine team roles.")
-    style_roles(base, api("GET", base + "/roles") if APPLY else roles)
+        print("Verified existing role permissions were preserved; new roles match their presets.")
+    if not original_role_permissions:
+        style_roles(base, api("GET", base + "/roles") if APPLY else roles)
+    else:
+        print("Existing role styles and order preserved.")
     print("Setup completed." if APPLY else "Preview completed; no Discord changes made.")
     print("Existing server settings untouched; owner must review private access and manually assign roles.")
 
