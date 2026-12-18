@@ -1,5 +1,10 @@
 [
   {
+    "type": "Motor Vehicle Accident",
+    "area": "Western New York",
+    "time": "2026-12-18T18:43:37-05:00"
+  },
+  {
     "type": "MVA",
     "area": "Western New York",
     "time": "2026-12-18T11:13:58-05:00"
@@ -18,10 +23,5 @@
     "type": "Hanging",
     "area": "Western New York",
     "time": "2026-12-17T20:31:11-05:00"
-  },
-  {
-    "type": "Structure Fire",
-    "area": "Western New York",
-    "time": "2026-12-17T19:01:37-05:00"
   }
 ]
