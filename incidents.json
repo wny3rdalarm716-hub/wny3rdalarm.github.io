@@ -1,5 +1,10 @@
 [
   {
+    "type": "Possible Garage Fire",
+    "area": "Western New York",
+    "time": "2026-12-18T19:39:32-05:00"
+  },
+  {
     "type": "Motor Vehicle Accident",
     "area": "Western New York",
     "time": "2026-12-18T18:43:37-05:00"
@@ -18,10 +23,5 @@
     "type": "possible structure fire",
     "area": "Western New York",
     "time": "2026-12-18T01:33:42-05:00"
-  },
-  {
-    "type": "Hanging",
-    "area": "Western New York",
-    "time": "2026-12-17T20:31:11-05:00"
   }
 ]
