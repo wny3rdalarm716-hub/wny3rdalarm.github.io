@@ -1,5 +1,20 @@
 [
   {
+    "type": "Motor Vehicle Accident",
+    "area": "Western New York",
+    "time": "2026-12-20T17:28:26-05:00"
+  },
+  {
+    "type": "Co Detector",
+    "area": "Western New York",
+    "time": "2026-12-20T17:27:24-05:00"
+  },
+  {
+    "type": "Garage Fire",
+    "area": "Western New York",
+    "time": "2026-12-20T15:37:16-05:00"
+  },
+  {
     "type": "MVA with injuries",
     "area": "Western New York",
     "time": "2026-12-19T20:05:09-05:00"
@@ -8,20 +23,5 @@
     "type": "chimney fire",
     "area": "Western New York",
     "time": "2026-12-19T19:12:28-05:00"
-  },
-  {
-    "type": "Possible Garage Fire",
-    "area": "Western New York",
-    "time": "2026-12-18T19:39:32-05:00"
-  },
-  {
-    "type": "Motor Vehicle Accident",
-    "area": "Western New York",
-    "time": "2026-12-18T18:43:37-05:00"
-  },
-  {
-    "type": "MVA",
-    "area": "Western New York",
-    "time": "2026-12-18T11:13:58-05:00"
   }
 ]
