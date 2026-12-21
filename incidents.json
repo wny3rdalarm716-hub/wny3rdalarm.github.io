@@ -1,5 +1,10 @@
 [
   {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-20T17:58:11-05:00"
+  },
+  {
     "type": "Motor Vehicle Accident",
     "area": "Western New York",
     "time": "2026-12-20T17:28:26-05:00"
@@ -18,10 +23,5 @@
     "type": "MVA with injuries",
     "area": "Western New York",
     "time": "2026-12-19T20:05:09-05:00"
-  },
-  {
-    "type": "chimney fire",
-    "area": "Western New York",
-    "time": "2026-12-19T19:12:28-05:00"
   }
 ]
