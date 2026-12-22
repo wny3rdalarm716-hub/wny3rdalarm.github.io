@@ -1,5 +1,20 @@
 [
   {
+    "type": "Oder of Natural Gas",
+    "area": "Western New York",
+    "time": "2026-12-22T18:05:04-05:00"
+  },
+  {
+    "type": "Structure Fire",
+    "area": "Western New York",
+    "time": "2026-12-22T15:52:46-05:00"
+  },
+  {
+    "type": "Vehicle Fire",
+    "area": "Western New York",
+    "time": "2026-12-22T15:44:21-05:00"
+  },
+  {
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-21T19:53:28-05:00"
@@ -8,20 +23,5 @@
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-21T15:15:39-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-20T21:11:31-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-20T17:58:11-05:00"
-  },
-  {
-    "type": "Motor Vehicle Accident",
-    "area": "Western New York",
-    "time": "2026-12-20T17:28:26-05:00"
   }
 ]
