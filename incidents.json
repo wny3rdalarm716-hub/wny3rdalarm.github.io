@@ -1,5 +1,10 @@
 [
   {
+    "type": "Auto Accident",
+    "area": "Western New York",
+    "time": "2026-12-22T19:41:03-05:00"
+  },
+  {
     "type": "Oder of Natural Gas",
     "area": "Western New York",
     "time": "2026-12-22T18:05:04-05:00"
@@ -18,10 +23,5 @@
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-21T19:53:28-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-21T15:15:39-05:00"
   }
 ]
