@@ -1,5 +1,15 @@
 [
   {
+    "type": "Unconscious",
+    "area": "Western New York",
+    "time": "2026-12-23T20:23:30-05:00"
+  },
+  {
+    "type": "fire alarm activation",
+    "area": "Western New York",
+    "time": "2026-12-23T19:00:46-05:00"
+  },
+  {
     "type": "Preliminary Assignment",
     "area": "Western New York",
     "time": "2026-12-23T16:14:53-05:00"
@@ -13,15 +23,5 @@
     "type": "Auto Accident",
     "area": "Western New York",
     "time": "2026-12-22T19:41:03-05:00"
-  },
-  {
-    "type": "Oder of Natural Gas",
-    "area": "Western New York",
-    "time": "2026-12-22T18:05:04-05:00"
-  },
-  {
-    "type": "Structure Fire",
-    "area": "Western New York",
-    "time": "2026-12-22T15:52:46-05:00"
   }
 ]
