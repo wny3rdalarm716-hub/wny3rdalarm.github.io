@@ -1,5 +1,20 @@
 [
   {
+    "type": "fire alarm",
+    "area": "Western New York",
+    "time": "2026-12-25T01:53:35-05:00"
+  },
+  {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-24T21:54:49-05:00"
+  },
+  {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-24T20:39:34-05:00"
+  },
+  {
     "type": "Possible Vehicle Fire",
     "area": "Western New York",
     "time": "2026-12-24T18:21:27-05:00"
@@ -8,20 +23,5 @@
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-24T16:31:53-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-24T13:44:18-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-24T12:51:44-05:00"
-  },
-  {
-    "type": "TREE DOWN",
-    "area": "Western New York",
-    "time": "2026-12-24T00:54:00-05:00"
   }
 ]
