@@ -1,5 +1,15 @@
 [
   {
+    "type": "Possible Structure Fire",
+    "area": "Western New York",
+    "time": "2026-12-25T14:22:00-05:00"
+  },
+  {
+    "type": "Possible structure fire",
+    "area": "Western New York",
+    "time": "2026-12-25T11:10:53-05:00"
+  },
+  {
     "type": "fire alarm",
     "area": "Western New York",
     "time": "2026-12-25T01:53:35-05:00"
@@ -13,15 +23,5 @@
     "type": "Fire Alarm",
     "area": "Western New York",
     "time": "2026-12-24T20:39:34-05:00"
-  },
-  {
-    "type": "Possible Vehicle Fire",
-    "area": "Western New York",
-    "time": "2026-12-24T18:21:27-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-24T16:31:53-05:00"
   }
 ]
