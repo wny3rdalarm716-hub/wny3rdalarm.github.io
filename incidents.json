@@ -1,5 +1,15 @@
 [
   {
+    "type": "Fire Alarm",
+    "area": "Western New York",
+    "time": "2026-12-27T17:03:30-05:00"
+  },
+  {
+    "type": "Possible Structure Fire",
+    "area": "Western New York",
+    "time": "2026-12-27T16:38:44-05:00"
+  },
+  {
     "type": "Possible Structure Fire",
     "area": "Western New York",
     "time": "2026-12-27T13:12:05-05:00"
@@ -13,15 +23,5 @@
     "type": "Co Detector",
     "area": "Western New York",
     "time": "2026-12-26T21:34:24-05:00"
-  },
-  {
-    "type": "Possible Gas Leak",
-    "area": "Western New York",
-    "time": "2026-12-26T20:26:39-05:00"
-  },
-  {
-    "type": "grill fire",
-    "area": "Western New York",
-    "time": "2026-12-26T17:31:09-05:00"
   }
 ]
