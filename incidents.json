@@ -1,5 +1,20 @@
 [
   {
+    "type": "fire alarm activation",
+    "area": "Western New York",
+    "time": "2026-12-30T13:59:30-05:00"
+  },
+  {
+    "type": "brush fire",
+    "area": "Western New York",
+    "time": "2026-12-30T13:38:56-05:00"
+  },
+  {
+    "type": "Camper Fire",
+    "area": "Western New York",
+    "time": "2026-12-30T13:01:02-05:00"
+  },
+  {
     "type": "Motor Vehicle Accident",
     "area": "Western New York",
     "time": "2026-12-29T17:21:27-05:00"
@@ -8,20 +23,5 @@
     "type": "Pedestrian Struck",
     "area": "Western New York",
     "time": "2026-12-28T19:16:04-05:00"
-  },
-  {
-    "type": "Weak Not Alart",
-    "area": "Western New York",
-    "time": "2026-12-28T13:08:33-05:00"
-  },
-  {
-    "type": "Oder of Natural Gas",
-    "area": "Western New York",
-    "time": "2026-12-27T20:33:13-05:00"
-  },
-  {
-    "type": "Fire Alarm",
-    "area": "Western New York",
-    "time": "2026-12-27T17:03:30-05:00"
   }
 ]
