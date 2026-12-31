@@ -1,5 +1,10 @@
 [
   {
+    "type": "Co Detector",
+    "area": "Western New York",
+    "time": "2026-12-31T13:36:57-05:00"
+  },
+  {
     "type": "Oder of Smoke",
     "area": "Western New York",
     "time": "2026-12-30T21:18:05-05:00"
@@ -18,10 +23,5 @@
     "type": "brush fire",
     "area": "Western New York",
     "time": "2026-12-30T13:38:56-05:00"
-  },
-  {
-    "type": "Camper Fire",
-    "area": "Western New York",
-    "time": "2026-12-30T13:01:02-05:00"
   }
 ]
