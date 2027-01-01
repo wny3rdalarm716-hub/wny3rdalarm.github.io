@@ -274,7 +274,13 @@ footer {
   .top #main-nav a{display:block;padding:12px 14px;border-radius:7px;font-size:14px;letter-spacing:.4px}
   .top #main-nav a:hover,.top #main-nav a:focus-visible{background:#2c2024;color:#ff626b;outline-offset:-2px}
 }
-@media(min-width:901px){.top #main-nav{display:flex!important}}
+@media(min-width:901px){
+  .top .brand,.top #main-nav a{white-space:nowrap}
+  .top #main-nav{display:flex!important;column-gap:15px;row-gap:4px}
+}
+@media(min-width:901px) and (max-width:1159px){
+  .top #main-nav{display:grid!important;grid-template-columns:repeat(6,auto);gap:4px 2vw}
+}
 
 /* Photo of the Week voting */
 .potw-card{border-top:3px solid var(--red);border-radius:10px;overflow:hidden}
@@ -361,6 +367,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <nav id="main-nav" aria-label="Main navigation">
       <a href="#about">ABOUT</a>
       <a href="#gallery">GALLERY</a>
+      <a href="ambient.html">AMBIENT DISPLAY</a>
       <a href="#stats">STATS</a>
       <a href="#cad">CAD</a>
       <a href="#weather">WEATHER</a>

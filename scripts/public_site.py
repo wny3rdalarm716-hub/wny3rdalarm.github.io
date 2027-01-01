@@ -14,6 +14,7 @@ NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMG = "http://www.google.com/schemas/sitemap-image/1.1"
 STATIC = {
     "index.html": [],
+    "ambient.html": [],
     "galleries/buffalo.html": ["lily-engine-4.jpg"],
     "galleries/armor.html": ["fire-station-night.jpg"],
     "galleries/fire-apparatus.html": ["lily-engine-4.jpg", "scranton-rescue-7.jpg", "fire-station-night.jpg", "rescue-truck-night.jpg"],
