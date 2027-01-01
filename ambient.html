@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WNY Ambient">
+<meta name="description" content="A full-screen display of WNY 3RD ALARM photography, Photo of the Week, Buffalo time and community follower counts.">
+<link rel="canonical" href="https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/ambient.html">
+<link rel="icon" href="app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png">
+<meta property="og:title" content="Ambient Display | WNY 3RD ALARM">
+<meta property="og:description" content="Watch Western New York fire photography rotate on your favorite screen.">
+<meta property="og:url" content="https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/ambient.html">
+<meta property="og:image" content="https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/rescue-truck-night.jpg">
+<meta property="og:image:alt" content="Hamburg Rescue 7 at night, photographed by @wnyfirebuff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wny3rdalarm716-hub.github.io/wny3rdalarm.github.io/images/rescue-truck-night.jpg">
+<title>Ambient Display | WNY 3RD ALARM</title>
+<style>
+:root {
+  color-scheme:dark;
+  --red:#ff3846;
+  --gutter:clamp(26px,4.6vw,128px);
+  --top:clamp(28px,5.7vh,90px);
+  --bottom:clamp(32px,7vh,125px);
+  --dock:clamp(44px,3.4vw,66px);
+  --lift:clamp(16px,3.3vh,64px);
+  --fade:1.5s;
+  --muted:#c6c7cd;
+  font:normal 16px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:#f6f6f8;
+  background:#08090c;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body { margin:0;overflow:hidden;overscroll-behavior:none }
+button,select,a { font:inherit;color:inherit;cursor:pointer;touch-action:manipulation }
+button,a { -webkit-tap-highlight-color:transparent }
+button { border:0;background:none;padding:0 }
+:focus-visible { outline:3px solid white;outline-offset:2px }
+svg { width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none }
+main,.stage,.frame,.shade { position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden }
+main { position:fixed;user-select:none;-webkit-user-select:none;isolation:isolate }
+main.idle { cursor:none }
+.stage { z-index:0;background:radial-gradient(ellipse at bottom left,#261017,transparent 60%),#08090c }
+.frame { opacity:0;transition:opacity var(--fade) ease-in-out }
+.frame.front { opacity:1;z-index:1 }
+.frame img { display:block;width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%) }
+.frame.moving img { animation:approach var(--duration,24s) ease-in-out both }
+.frame.reverse img { animation-direction:reverse }
+@keyframes approach { from { transform:scale(1) } to { transform:scale(1.06) } }
+.paused .frame img,.sleeping * { animation-play-state:paused!important }
+.shade {
+  pointer-events:none;
+  background:
+    linear-gradient(to bottom,rgba(4,5,10,.84),rgba(4,5,10,.36) 16%,transparent 35%),
+    linear-gradient(to top,rgba(3,4,7,.97),rgba(3,4,7,.82) 10%,rgba(3,4,7,.48) 23%,transparent 43%),
+    radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(2,3,6,.35));
+}
+.row {
+  position:absolute;display:flex;align-items:center;justify-content:space-between;
+  left:calc(var(--gutter) + env(safe-area-inset-left,0px));
+  right:calc(var(--gutter) + env(safe-area-inset-right,0px));
+  text-shadow:0 2px 15px #0009;pointer-events:none;
+  transition:opacity .48s ease,bottom .55s ease;
+  animation:drift 97s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  0% { transform:translate(-.4vw,.25vh) }
+  45% { transform:translate(.75vw,-.7vh) }
+  100% { transform:translate(-.75vw,.8vh) }
+}
+.row.shift { flex-direction:row-reverse }
+.changing .row { opacity:0 }
+.upper { top:calc(var(--top) + env(safe-area-inset-top,0px)) }
+.signature { display:flex;align-items:center }
+.signature img { width:clamp(72px,6.3vw,146px);height:auto;border-radius:16%;margin-right:clamp(14px,1.3vw,32px) }
+.motto { font-weight:500;font-size:clamp(15px,1.2vw,34px);line-height:1.42;letter-spacing:-.02em }
+.motto span { display:block;color:#d2d3d8 }
+.time { text-align:right;font-variant-numeric:tabular-nums }
+.shift .time { text-align:left }
+.clock { display:flex;align-items:baseline;justify-content:flex-end;font-weight:550;font-size:clamp(54px,5.4vw,148px);letter-spacing:-.055em;line-height:.92 }
+.shift .clock { justify-content:flex-start }
+@media (min-aspect-ratio:101/100) {
+  /* On signed prints, keep the top right clear for the photographer's mark. */
+  .upper.signed { right:auto }
+  .upper.signed:not(.shift) .time,.upper.signed.shift .signature {
+    margin-left:2.5vw;padding-left:2.5vw;border-left:1px solid #ffffff4a;
+  }
+}
+#period { margin-left:.44em;letter-spacing:.03em;font-size:.27em;font-weight:600 }
+#today { margin-top:.56em;font-size:clamp(14px,1.13vw,32px);font-weight:500;letter-spacing:.015em;color:#dedfe3 }
+.lower {
+  align-items:flex-end;animation-delay:-31s;animation-duration:109s;
+  bottom:calc(max(var(--bottom),var(--lift) + var(--dock) + 36px) + env(safe-area-inset-bottom,0px));
+}
+.idle .lower { bottom:calc(var(--bottom) + env(safe-area-inset-bottom,0px)) }
+.caption { max-width:56%;min-width:0;overflow-wrap:anywhere }
+.lower.shift .caption { text-align:right }
+.category,.credit { display:flex;align-items:center }
+.shift .category,.shift .credit { justify-content:flex-end }
+.category {
+  font-size:clamp(11px,.92vw,25px);letter-spacing:.17em;line-height:1.5;
+  font-weight:700;text-transform:uppercase;color:#f1f1f4;
+}
+.category::before { content:"";height:3px;width:2.65em;background:var(--red);margin-right:1em;flex:none }
+.category svg { color:#ff5560;fill:currentColor;margin-right:.65em;font-size:1.45em }
+.featured .category::before { display:none }
+h1 { margin:.19em 0 .27em;font-weight:700;letter-spacing:-.044em;line-height:1.04;font-size:clamp(33px,4.1vw,118px);text-wrap:balance }
+.credit { color:#d5d6db;font-size:clamp(14px,1.2vw,32px);font-weight:500 }
+.credit svg { margin-right:.56em;font-size:1.12em }
+.followers { text-align:center;font-variant-numeric:tabular-nums;flex:none;margin-bottom:.1em }
+.caption[hidden]+.followers { visibility:hidden }
+#stamp { font-weight:600;font-size:clamp(10px,.77vw,22px);letter-spacing:.15em;color:var(--muted);text-transform:uppercase;line-height:1.5 }
+.networks { display:flex;justify-content:center;margin-top:clamp(10px,1vw,30px) }
+.network { min-width:clamp(90px,8.1vw,230px);padding:0 .8vw;position:relative }
+.network+.network::before { content:"";height:75%;position:absolute;top:12.5%;left:0;width:1px;background:#ffffff35 }
+.network div { display:flex;align-items:center;justify-content:center;font-size:clamp(22px,2vw,58px);line-height:1.05;letter-spacing:-.025em }
+.network svg { width:.75em;height:.75em;color:#e2e3e7;margin-right:.32em;stroke-width:2 }
+.solid { fill:currentColor;stroke:none }
+.network span,.network small { display:block;margin-top:.45em;font-size:clamp(12px,.94vw,25px);color:#d0d1d7 }
+.network small { font-size:clamp(10px,.79vw,20px);color:var(--muted) }
+#controls {
+  position:absolute;bottom:calc(var(--lift) + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);display:flex;align-items:center;background:#101116df;
+  padding:6px 9px;border-radius:50px;border:1px solid #ffffff36;
+  box-shadow:0 5px 28px #0005;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:opacity .35s,transform .35s;max-width:98%;
+}
+.idle #controls { opacity:0;transform:translate(-50%,10px);pointer-events:none }
+#controls button,#controls a,#close {
+  display:grid;place-items:center;width:var(--dock);height:var(--dock);border-radius:50%;
+  color:#eeeeef;text-decoration:none;font-size:calc(var(--dock)*.47);transition:background .2s,color .2s;
+}
+#controls .divide { width:1px;height:20px;background:#ffffff36;margin:0 .45vw }
+#controls #play { background:#e52b38;color:white;margin:0 4px }
+@media(hover:hover) {
+  #controls button:hover,#controls a:hover,#close:hover { background:#ffffff20;color:white }
+  #controls #play:hover { background:#ff414b }
+}
+#controls #weekly[aria-pressed=true] { color:#ff5964 }
+#weekly[aria-pressed=true] svg { fill:currentColor }
+#toast,#error { position:absolute;left:50%;transform:translate(-50%,-50%);top:48%;margin:0;background:#101116ed;color:#fff;text-align:center;max-width:90%;padding:.9em 1.3em;border-radius:14px }
+#toast { width:max-content;font-size:clamp(14px,1.2vw,26px) }
+#settings {
+  position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);margin:0;
+  width:min(90vw,430px);max-height:88vh;overflow:auto;background:#14151afc;color:#f6f6f8;
+  padding:20px 24px 22px;border:1px solid #ffffff32;border-radius:22px;box-shadow:0 18px 100px #0009;
+}
+dialog::backdrop { background:#05060894;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px) }
+#settings:not([open]) { display:none }
+#settings header,#settings label { display:flex;align-items:center;justify-content:space-between }
+#settings header { margin-bottom:10px }
+h2 { font-size:23px;letter-spacing:-.035em;margin:0 }
+#settings #close { width:44px;height:44px;margin-right:-10px;font-size:24px }
+#settings label { min-height:62px;border-top:1px solid #ffffff20;font-weight:550 }
+#settings select { margin-left:10px;border-radius:9px;background:#26272e;border:1px solid #ffffff40;min-height:40px;padding:5px 9px;font-size:16px }
+#settings input { appearance:none;-webkit-appearance:none;width:48px;height:28px;flex:none;border-radius:20px;background:#52545b;cursor:pointer;transition:background .18s;margin:0 0 0 10px }
+#settings input::before { content:"";display:block;width:22px;height:22px;border-radius:50%;background:white;margin:3px;transition:transform .18s }
+#settings input:checked { background:#dc2937 }
+#settings input:checked::before { transform:translateX(20px) }
+#settings p { font-size:14px;color:#bbbcc5;line-height:1.5;margin:12px 0 0 }
+@media (max-width:1000px) {
+  .network { min-width:79px }
+  .caption { max-width:54% }
+  .category { letter-spacing:.115em }
+}
+@media (max-aspect-ratio:1/1),(min-aspect-ratio:23/10) {
+  /* Keep wide apparatus in view. The same photo supplies the soft edge fill. */
+  .frame::before { content:"";position:absolute;top:-7%;bottom:-7%;left:-7%;right:-7%;background:var(--wash) center / cover;filter:blur(24px) brightness(.52) }
+  .frame img { object-fit:contain;position:relative }
+}
+@media (max-aspect-ratio:1/1) {
+  .frame { display:flex;align-items:center;justify-content:center }
+  .frame img { height:auto;max-height:75%;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent) }
+  .shade { background:linear-gradient(#050609ca,transparent 33%,transparent 55%,#0506099e 74%,#050609f2) }
+  h1 { font-size:clamp(29px,4.8vw,70px) }
+  .lower { --bottom:6.3vh }
+  .network { min-width:clamp(76px,10.5vw,135px) }
+}
+@media (max-aspect-ratio:3/4) and (max-width:700px),(max-aspect-ratio:1/1) and (max-width:610px) {
+  :root { --top:5vh;--gutter:6vw;--lift:2.6vh }
+  .upper { align-items:flex-start }
+  .signature { display:block }
+  .signature img { width:60px;margin:0;display:block }
+  .motto { margin-top:8px;font-size:clamp(12px,3.2vw,17px) }
+  .clock { font-size:clamp(39px,10vw,59px) }
+  #today { font-size:clamp(12px,3vw,16px) }
+  .frame { padding-bottom:11vh }
+  .frame img { max-height:54vh }
+  .lower,.lower.shift { flex-direction:column;align-items:stretch;--bottom:6vh }
+  .caption { max-width:none }
+  .category { font-size:clamp(10px,2.6vw,13px);letter-spacing:.1em }
+  h1 { font-size:clamp(27px,7.4vw,42px) }
+  .credit { font-size:clamp(13px,3vw,18px) }
+  .followers { margin:clamp(18px,3.4vh,44px) 0 0 }
+  .network { width:33.33%;min-width:0 }
+  .network div { font-size:clamp(20px,5.5vw,32px) }
+  .network span { font-size:clamp(11px,2.9vw,15px) }
+  .networks { margin-top:9px }
+  .lower.shift .followers { transform:translateX(-2.5%) }
+  .lower:not(.shift) .followers { transform:translateX(2.5%) }
+}
+@media (max-height:660px) and (orientation:landscape) {
+  :root { --top:5vh;--bottom:6vh;--lift:2.2vh;--gutter:4vw;--dock:42px }
+  .clock { font-size:clamp(32px,8vh,50px) }
+  #today,.motto,.credit { font-size:clamp(12px,2.1vh,14px) }
+  .signature img { width:clamp(48px,10vh,64px);margin-right:12px }
+  h1 { font-size:clamp(22px,5.4vh,36px) }
+  .category,#stamp { font-size:clamp(9px,1.65vh,11px);letter-spacing:.08em }
+  .network { min-width:clamp(62px,10vw,90px) }
+  .network div { font-size:clamp(17px,3.5vh,24px) }
+  .network span { font-size:11px }
+  .networks { margin-top:5px }
+  .lower { bottom:calc(var(--lift) + var(--dock) + 22px + env(safe-area-inset-bottom,0px)) }
+  .shade { background:linear-gradient(#06070be0,transparent 34%,transparent 45%,#05060ab3 72%,#05060af2) }
+}
+@media (max-width:375px),(max-height:420px) {
+  #controls { padding:4px }
+  #controls .divide { margin:0 }
+  #controls #play { margin:0 }
+  .credit { font-size:12px }
+  #settings { padding:12px 18px }
+  #settings label { font-size:14px;min-height:52px }
+  #settings select { padding:2px }
+}
+@media (max-height:690px) and (orientation:portrait) {
+  .signature img { width:46px }
+  .motto { font-size:11px }
+  .lower { bottom:calc(var(--lift) + 64px + env(safe-area-inset-bottom,0px)) }
+  .followers { margin-top:14px }
+  .networks { margin-top:5px }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { --fade:.18s }
+  *,*::before { animation:none!important;transition-duration:.1s!important }
+}
+</style>
+</head>
+<body>
+<main id="display" aria-label="WNY 3RD ALARM ambient display">
+  <div class="stage" aria-hidden="true">
+    <div class="frame"></div>
+    <div class="frame"></div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="row upper">
+    <div class="signature">
+      <img src="app/icons/icon-512.png" width="512" height="512" alt="WNY 3RD ALARM Fire Buffs">
+      <div class="motto">Capturing the Call. <span>Preserving the Tradition.</span></div>
+    </div>
+    <div class="time" aria-label="Buffalo, New York time">
+      <div class="clock"><time id="hour"></time><span id="period"></span></div>
+      <div id="today"></div>
+    </div>
+  </header>
+  <div class="row lower">
+    <section class="caption" hidden>
+      <div class="category">
+        <svg id="star" hidden viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.45 7.1 1-5.1 5 .96 7.1L12 18.2l-6.06 3.35.96-7.1-5.1-5 7.1-1z"/></svg>
+        <span id="category"></span>
+      </div>
+      <h1 id="title"></h1>
+      <div class="credit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.3"/></svg>
+        <span id="credit"></span>
+      </div>
+    </section>
+    <section id="followers" class="followers" aria-labelledby="stamp" hidden>
+      <div id="stamp">Followers</div>
+      <div class="networks">
+        <div class="network" id="facebook">
+          <div><svg viewBox="0 0 24 24" class="solid" aria-hidden="true"><path d="M12 1a11 11 0 0 0-1.7 21.87v-7.7H7.5v-3.18h2.8V9.57c0-2.75 1.63-4.28 4.13-4.28 1.2 0 2.45.21 2.45.21v2.7h-1.4c-1.35 0-1.77.83-1.77 1.7v2.09h3.06l-.49 3.18h-2.57v7.7A11 11 0 0 0 12 1Z"/></svg><b></b></div>
+          <span>Facebook</span><small hidden></small>
+        </div>
+        <div class="network" id="instagram">
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.75"/><circle class="solid" cx="18" cy="6.1" r="1.3"/></svg><b></b></div>
+          <span>Instagram</span><small hidden></small>
+        </div>
+        <div class="network" id="tiktok">
+          <div><svg viewBox="0 0 24 24" class="solid" aria-hidden="true"><path d="M13 2h3.55A5.85 5.85 0 0 0 22 7.45V11a9.6 9.6 0 0 1-5.45-1.84v6.62A6.78 6.78 0 1 1 9.77 9q.52 0 1.05.08v3.8a3.17 3.17 0 1 0 2.18 3z"/></svg><b></b></div>
+          <span>TikTok</span><small hidden></small>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p id="error" role="status" hidden>Photos are unavailable. Retrying automatically.</p>
+  <p id="toast" role="status" hidden></p>
+  <nav id="controls" aria-label="Slideshow controls">
+    <a href="./" title="Back to WNY 3RD ALARM" aria-label="Back to WNY 3RD ALARM">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+    </a>
+    <span class="divide"></span>
+    <button id="previous" title="Previous photo (←)" aria-label="Previous photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7z" fill="currentColor"/></svg>
+    </button>
+    <button id="play" title="Pause slideshow (Space)" aria-label="Pause slideshow">
+      <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+    </button>
+    <button id="next" title="Next photo (→)" aria-label="Next photo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7z" fill="currentColor"/></svg>
+    </button>
+    <span class="divide"></span>
+    <button id="weekly" title="Photo of the Week (W)" aria-label="Photo of the Week" aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.45 7.1 1-5.1 5 .96 7.1L12 18.2l-6.06 3.35.96-7.1-5.1-5 7.1-1z"/></svg>
+    </button>
+    <button id="options" title="Display settings (S)" aria-label="Display settings" aria-haspopup="dialog" aria-controls="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8"/><circle cx="8.5" cy="6" r="2.35"/><circle cx="15.5" cy="12" r="2.35"/><circle cx="10.5" cy="18" r="2.35"/></svg>
+    </button>
+    <button id="full" title="Enter fullscreen (F)" aria-label="Enter fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="fullIcon" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></svg>
+    </button>
+  </nav>
+</main>
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <header><h2 id="settingsTitle">Display settings</h2>
+    <button id="close" aria-label="Close settings" title="Close settings (Esc)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <label>Change photo every
+    <select id="speed">
+      <option value="8">8 seconds</option>
+      <option value="15" selected>15 seconds</option>
+      <option value="30">30 seconds</option>
+      <option value="60">1 minute</option>
+      <option value="120">2 minutes</option>
+    </select>
+  </label>
+  <label>Show follower counts<input id="stats" type="checkbox" role="switch" checked></label>
+  <label>Slow zoom<input id="motion" type="checkbox" role="switch" checked></label>
+  <label id="awakeRow" hidden>Keep screen awake<input id="awake" type="checkbox" role="switch"></label>
+  <p id="status"></p>
+  <p>Clock set to Buffalo, NY. Tap the screen, move your mouse or press a key to bring back the controls.</p>
+</dialog>
+<noscript>Turn on JavaScript to start the ambient display. <a href="./">Back to WNY 3RD ALARM</a></noscript>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const display = $('display'), settings = $('settings');
+  const upper = document.querySelector('.upper'), lower = document.querySelector('.lower');
+  const frames = [...document.querySelectorAll('.frame')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const pref = key => 'wny.ambient.' + key;
+  for (const key of ['speed', 'stats', 'motion', 'awake']) {
+    const input = $(key);
+    try {
+      const saved = localStorage.getItem(pref(key));
+      if (key === 'speed') {
+        if ([...input.options].some(o => o.value === saved)) input.value = saved;
+      } else if (saved !== null) input.checked = saved === 'true';
+    } catch (_) { /* Private browsing can disable storage. */ }
+    input.addEventListener('change', () => {
+      try {
+        localStorage.setItem(pref(key), key === 'speed' ? input.value : input.checked);
+      } catch (_) {}
+    });
+  }
+
+  let noticeTimer;
+  function notice(message) {
+    clearTimeout(noticeTimer);
+    $('toast').textContent = message;
+    $('toast').hidden = false;
+    noticeTimer = setTimeout(() => { $('toast').hidden = true; }, 4400);
+  }
+
+  const zone = 'America/New_York';
+  const clock = new Intl.DateTimeFormat('en-US', { timeZone:zone, hour:'numeric', minute:'2-digit', hour12:true });
+  const day = new Intl.DateTimeFormat('en-US', { timeZone:zone, weekday:'long', month:'long', day:'numeric' });
+  const shortDay = new Intl.DateTimeFormat('en-US', { timeZone:zone, weekday:'short', month:'short', day:'numeric' });
+  const compact = matchMedia('(max-width: 720px), (max-height: 480px)');
+  let minuteTimer;
+  function tick() {
+    clearTimeout(minuteTimer);
+    if (document.hidden) return;
+    const now = new Date();
+    const parts = clock.formatToParts(now);
+    $('hour').textContent = parts.filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
+    $('hour').dateTime = now.toISOString();
+    $('period').textContent = parts.find(p => p.type === 'dayPeriod').value;
+    $('today').textContent = (compact.matches ? shortDay : day).format(now);
+    minuteTimer = setTimeout(tick, 60040 - Date.now() % 60000);
+  }
+  compact.addListener(tick);
+
+  async function read(path, html=false) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const r = await fetch(path, {cache:'no-cache', mode:'same-origin', signal:controller.signal});
+      if (!r.ok) return null;
+      return html ? await r.text() : await r.json();
+    } catch (_) { return null; }
+    finally { clearTimeout(timeout); }
+  }
+
+  const statDate = new Intl.DateTimeFormat('en-US', {timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+  function formatDate(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+    const date = new Date(value + 'T00:00:00Z');
+    return !isNaN(date) && date.toISOString().startsWith(value) ? statDate.format(date) : '';
+  }
+  let gettingStats = false, haveStats = false;
+  const networks = [...document.querySelectorAll('.network')];
+  async function refreshStats() {
+    $('followers').hidden = !$('stats').checked || !haveStats;
+    if (gettingStats || document.hidden || !$('stats').checked) return;
+    gettingStats = true;
+    const data = await read('data/discord-public-stats.json');
+    gettingStats = false;
+    const counts = data && data.followers;
+    const items = networks.filter(n => counts && Number.isSafeInteger(counts[n.id]) && counts[n.id] >= 0);
+    if (!items.length) {
+      $('status').textContent = haveStats ? 'Showing the last available follower counts.' : 'Follower counts are unavailable. The display will retry.';
+      return;
+    }
+    const dates = items.map(n => formatDate(data.as_of && data.as_of[n.id]));
+    const shared = dates.every(date => date === dates[0]);
+    $('stamp').textContent = 'Followers' + (shared && dates[0] ? ' · As of ' + dates[0] : '');
+    networks.forEach(n => {
+      const i = items.indexOf(n);
+      n.hidden = i < 0;
+      if (i < 0) return;
+      n.querySelector('b').textContent = counts[n.id].toLocaleString('en-US', counts[n.id] > 9999 ? {notation:'compact'} : {});
+      n.querySelector('small').hidden = shared || !dates[i];
+      n.querySelector('small').textContent = dates[i];
+    });
+    haveStats = true;
+    $('followers').hidden = !$('stats').checked;
+    $('status').textContent = 'Follower counts refresh from the site every 15 minutes.';
+  }
+  $('stats').addEventListener('change', refreshStats);
+
+  // Only the public catalog, gallery figures and editorial selection can supply photos.
+  // Keep a small local starting pair so a failed metadata request doesn't blank the display.
+  const safeImage = /^[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.(?:jpe?g|png|webp|avif)$/i;
+  const fallback = [
+    {file:'rescue-truck-night.jpg', thumbnail:'rescue-truck-night-800.webp', title:'Rescue 7 at Night', department:'Hamburg Volunteer Fire Department', credit:'@wnyfirebuff'},
+    {file:'lily-engine-4.jpg', thumbnail:'lily-engine-4-800.webp', title:'Engine 4 at Sunset', department:'Buffalo Fire Department', credit:'Lily'}
+  ];
+  const clean = value => typeof value === 'string' ? value.replace(/\s+/g,' ').trim() : '';
+  function figurePhoto(figure) {
+    if (!figure) return null;
+    const img = figure.querySelector('img'), caption = figure.querySelector('figcaption');
+    if (!img || !caption) return null;
+    const path = img.getAttribute('src') || '';
+    const match = clean(caption.textContent).match(/^(.*?)\s*(?:\|\s*)?Photo:\s*([^|]+)/i);
+    if (!path.startsWith('images/') || !safeImage.test(path.slice(7)) || !match) return null;
+    const title = clean(match[1]), credit = clean(match[2]);
+    return {file:path.slice(7), title, credit};
+  }
+  function homepagePhotos(html) {
+    // A detached template keeps homepage scripts, embeds and images inert.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const fragment = template.content;
+    const grid = fragment.querySelector('#photo-grid');
+    const week = fragment.querySelector('#photo-of-the-week');
+    const featured = week && figurePhoto(week.querySelector('figure'));
+    if (featured && featured.credit) {
+      const label = week.querySelector('.eyebrow');
+      featured.department = clean(label && label.textContent).split('·').pop().trim() || 'Editorial selection';
+      featured.title = 'Photo of the Week';
+      featured.weekly = true;
+    }
+    return {
+      photos:grid ? [...grid.querySelectorAll('figure.gallery-card')].map(figurePhoto).filter(Boolean) : [],
+      weekly:featured && featured.credit ? featured : null
+    };
+  }
+  let catalog = fallback, extra = [], weekly = null, playlist = fallback;
+  let gettingPhotos = false;
+  async function refreshPhotos() {
+    if (gettingPhotos || document.hidden) return;
+    gettingPhotos = true;
+    try {
+      const [data, html] = await Promise.all([read('photo-catalog.json'), read('index.html', true)]);
+      if (Array.isArray(data)) {
+        const valid = data.filter(p => p && safeImage.test(p.file) && clean(p.title) && clean(p.credit));
+        if (valid.length) catalog = valid;
+      }
+      if (html) {
+        const source = homepagePhotos(html);
+        if (source.photos.length || source.weekly) {
+          extra = source.photos;
+          weekly = source.weekly;
+        }
+      }
+      const library = new Map();
+      const light = navigator.connection && navigator.connection.saveData;
+      for (const photo of [...catalog, ...(light ? [] : extra)]) {
+        if (photo.title && photo.credit && !library.has(photo.file)) library.set(photo.file,photo);
+      }
+      if (weekly) {
+        library.delete(weekly.file);
+        // The current editorial WebP is a second export of this same gallery image.
+        if (weekly.file === 'quinn-weekly-feature.webp') library.delete('incident-scene-01.jpg');
+      }
+      const order = ['rescue-truck-night.jpg','lily-engine-4.jpg','blake-truck6.png',
+        'quinn-emergency-night.jpg','scranton-rescue-7.jpg','lily-buffalo-police.jpg',
+        'fire-station-night.jpg','blake-rescue7.png','police-units.jpg','blake-hazmat203.jpg'];
+      const next = [];
+      for (const file of order) if (library.has(file)) {
+        next.push(library.get(file));
+        library.delete(file);
+      }
+      next.push(...library.values());
+      if (weekly) next.splice(1,0,weekly);
+      if (next.length) playlist = next;
+      $('weekly').hidden = !weekly;
+    } finally { gettingPhotos = false; }
+  }
+
+  // Prefer existing WebPs. The HazMat 203 original only has an 800px derivative.
+  function candidates(photo) {
+    const sources = [];
+    if (safeImage.test(photo.thumbnail)) {
+      const thumb = 'images/optimized/' + photo.thumbnail;
+      if (innerWidth * (devicePixelRatio || 1) > 800 && !(navigator.connection && navigator.connection.saveData)
+        && photo.file !== 'blake-hazmat203.jpg' && thumb.endsWith('-800.webp')) {
+        sources.push(thumb.replace(/-800\.webp$/, '-1600.webp'));
+      }
+      sources.push(thumb);
+    }
+    sources.push('images/' + photo.file);
+    return sources;
+  }
+  function loadImage(path) {
+    return new Promise(resolve => {
+      const image = new Image();
+      const timer = setTimeout(() => finish(false), 12000);
+      function finish(ok) {
+        clearTimeout(timer);
+        image.onload = image.onerror = null;
+        if (!ok) image.removeAttribute('src');
+        resolve(ok ? image : null);
+      }
+      image.alt = '';
+      image.decoding = 'async';
+      image.onload = () => finish(true);
+      image.onerror = () => finish(false);
+      image.src = path;
+    });
+  }
+  async function prepare(photo) {
+    for (const path of candidates(photo)) {
+      const image = await loadImage(path);
+      if (!image) continue;
+      try { if (image.decode) await image.decode(); }
+      catch (_) { continue; }
+      return image;
+    }
+    return null;
+  }
+
+  let current = null, active = 0, sequence = 0, paused = false, busy = false;
+  let advanceTimer, preloadTimer, cleanupTimer, captionTimer, buffered;
+  const stopped = () => paused || settings.open || document.hidden;
+  const interval = () => Number($('speed').value) * 1000;
+  function adjacent(delta) {
+    const pos = current ? playlist.findIndex(p => p.file === current.file) : -1;
+    return playlist[pos < 0 ? 0 : (pos + delta + playlist.length) % playlist.length];
+  }
+  function unschedule() {
+    clearTimeout(advanceTimer);
+    clearTimeout(preloadTimer);
+  }
+  function schedule() {
+    unschedule();
+    if (busy || stopped()) return;
+    const ms = interval();
+    preloadTimer = setTimeout(() => {
+      const photo = adjacent(1);
+      if (photo !== current && (!buffered || buffered.file !== photo.file)) {
+        buffered = {file:photo.file, ready:prepare(photo)};
+      }
+    }, ms - 4800);
+    advanceTimer = setTimeout(() => show(adjacent(1),1,true), ms);
+  }
+  function label(photo) {
+    const [department, ...rest] = clean(photo.title).split(/\s+—\s+/);
+    const heading = rest.length ? rest.join(' — ') : department;
+    $('category').textContent = clean(photo.department) || (rest.length ? department : 'Western New York');
+    $('title').textContent = heading.replace(/\bsunset\b/g,'Sunset').replace(/\bnight\b/g,'Night')
+      .replace(/\bstation\b/g,'Station').replace('back left','Rear View');
+    $('credit').textContent = clean(photo.credit);
+    const caption = document.querySelector('.caption');
+    caption.classList.toggle('featured', !!photo.weekly);
+    caption.hidden = false;
+    $('star').toggleAttribute('hidden', !photo.weekly);
+    upper.classList.toggle('signed', /^(lily-|blake-)/.test(photo.file));
+    $('weekly').setAttribute('aria-pressed', String(!!photo.weekly));
+  }
+  function moveOverlays() {
+    // Relocate whole groups, including in reduced-motion mode. No stationary bright logo.
+    upper.classList.toggle('shift', Math.floor(sequence/2) % 2 === 1);
+    lower.classList.toggle('shift', (sequence+1) % 4 >= 2);
+  }
+  function present(photo, image) {
+    const first = !current;
+    clearTimeout(cleanupTimer);
+    clearTimeout(captionTimer);
+    const outgoing = frames[active], incoming = frames[1-active];
+    incoming.className = 'frame';
+    incoming.style.transition = 'none';
+    incoming.style.zIndex = '2';
+    incoming.style.setProperty('--wash','url("' + image.src + '")');
+    incoming.style.setProperty('--duration', (interval() + 2000) + 'ms');
+    incoming.textContent = '';
+    incoming.appendChild(image);
+    incoming.classList.toggle('reverse', sequence % 2 === 1);
+    outgoing.style.zIndex = '1';
+    // Fade over the opaque outgoing frame to avoid a dark dip between photos.
+    void incoming.offsetWidth;
+    if (!first) incoming.style.transition = '';
+    incoming.classList.add('front');
+    incoming.classList.toggle('moving', $('motion').checked && !reduced.matches);
+    active = 1-active;
+    current = photo;
+    $('error').hidden = true;
+    if (!first) {
+      sequence++;
+      display.classList.add('changing');
+    }
+    captionTimer = setTimeout(() => {
+      label(photo);
+      moveOverlays();
+      display.classList.remove('changing');
+    }, first || reduced.matches ? 0 : 480);
+    cleanupTimer = setTimeout(() => {
+      outgoing.className = 'frame';
+      outgoing.textContent = '';
+      outgoing.style.removeProperty('--wash');
+    }, reduced.matches ? 240 : 1550);
+  }
+  async function show(target, direction=1, automatic=false) {
+    if (busy || !target || (automatic && stopped())) return;
+    if (current && current.file === target.file) { schedule(); return; }
+    busy = true;
+    unschedule();
+    const list = playlist;
+    const start = list.indexOf(target);
+    try {
+      for (let i=0; i<list.length; i++) {
+        const photo = list[(start + i*direction + list.length) % list.length];
+        if (current && current.file === photo.file) continue;
+        const ready = buffered && buffered.file === photo.file ? buffered.ready : prepare(photo);
+        buffered = null;
+        const image = await ready;
+        if (automatic && stopped()) return;
+        if (!image) {
+          if (target.weekly && !automatic) { notice('Photo of the Week is temporarily unavailable.'); return; }
+          continue;
+        }
+        present(photo,image);
+        return;
+      }
+      if (!current) $('error').hidden = false;
+    } finally { busy = false; schedule(); }
+  }
+
+  function updatePlayback() {
+    display.classList.toggle('paused', stopped());
+    display.classList.toggle('sleeping', document.hidden);
+    $('play').setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    $('play').title = $('play').getAttribute('aria-label') + ' (Space)';
+    $('playIcon').setAttribute('d',paused ? 'M6 3l15 9-15 9z' : 'M6 4h4v16H6zm8 0h4v16h-4z');
+    schedule();
+  }
+  $('play').onclick = () => { paused = !paused; updatePlayback(); };
+  $('next').onclick = () => show(adjacent(1));
+  $('previous').onclick = () => show(adjacent(-1),-1);
+  $('weekly').onclick = () => show(weekly);
+  $('speed').onchange = schedule;
+  function motion() {
+    $('motion').parentElement.hidden = reduced.matches;
+    frames[active].classList.toggle('moving', $('motion').checked && !reduced.matches);
+  }
+  $('motion').onchange = motion;
+  reduced.addListener(motion);
+  motion();
+
+  // Wake lock is optional, user controlled and scoped to this visible page.
+  let lock = null, requestingLock = false;
+  $('awakeRow').hidden = !navigator.wakeLock;
+  async function wake() {
+    if (!navigator.wakeLock) return;
+    if (document.hidden || !$('awake').checked) {
+      if (lock) { const old = lock; lock = null; old.release().catch(() => {}); }
+      return;
+    }
+    if (requestingLock || (lock && !lock.released)) return;
+    requestingLock = true;
+    try {
+      const next = await navigator.wakeLock.request('screen');
+      if (!$('awake').checked || document.hidden) { await next.release(); return; }
+      lock = next;
+      next.addEventListener('release', () => { if (lock === next) lock = null; }, {once:true});
+    } catch (_) {
+      if (!document.hidden) {
+        $('awake').checked = false;
+        $('status').textContent = 'This device declined the screen wake request. Check its power settings.';
+      }
+    } finally { requestingLock = false; }
+  }
+  $('awake').onchange = wake;
+  const fullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function updateFull() {
+    const full = !!fullscreen();
+    $('full').setAttribute('aria-label',full ? 'Exit fullscreen' : 'Enter fullscreen');
+    $('full').title = $('full').getAttribute('aria-label') + ' (F)';
+    $('fullIcon').setAttribute('d',full ? 'M3 9h5V4m8 0v5h5m0 6h-5v5m-8 0v-5H3' : 'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5');
+  }
+  $('full').onclick = async () => {
+    const root = document.documentElement;
+    try {
+      if (fullscreen()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    } catch (_) { notice('Fullscreen unavailable. On iPad, use Safari’s Share menu to add this page to your Home Screen.'); }
+  };
+  for (const name of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(name, updateFull);
+
+  let hideTimer;
+  function reveal() {
+    display.classList.remove('idle');
+    clearTimeout(hideTimer);
+    if (settings.open) return;
+    hideTimer = setTimeout(() => {
+      if (!settings.open) display.classList.add('idle');
+    }, 4200);
+  }
+  $('options').onclick = () => {
+    if (settings.open) return;
+    if (settings.showModal) settings.showModal(); else settings.setAttribute('open','');
+    $('close').focus();
+    updatePlayback();
+  };
+  function closeOptions() {
+    if (settings.close) settings.close(); else settings.removeAttribute('open');
+    $('options').focus();
+    updatePlayback();
+    reveal();
+  }
+  $('close').onclick = closeOptions;
+  settings.addEventListener('cancel', e => { e.preventDefault(); closeOptions(); });
+  settings.addEventListener('click', e => {
+    if (e.target !== settings) return;
+    const box = settings.getBoundingClientRect();
+    if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) closeOptions();
+  });
+  ['pointermove','pointerdown','touchstart','focusin','click'].forEach(name =>
+    document.addEventListener(name,reveal,{passive:true}));
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const hidden = display.classList.contains('idle');
+    reveal();
+    if (settings.open) {
+      if (e.key === 'Escape') { e.preventDefault(); closeOptions(); }
+      return;
+    }
+    const key = e.key.toLowerCase();
+    if (key === ' ' && !hidden && e.target.closest('button,a')) return;
+    if (hidden && key === 'enter') { e.preventDefault(); $('play').focus(); return; }
+    const action = {arrowleft:'previous',arrowright:'next',' ':'play',f:'full',s:'options',w:'weekly'}[key];
+    if (action) { e.preventDefault(); if (!e.repeat) $(action).click(); }
+  });
+
+  function refresh() {
+    if (document.hidden) return;
+    refreshPhotos();
+    refreshStats();
+  }
+  document.addEventListener('visibilitychange', () => {
+    tick();
+    if (document.hidden) buffered = null;
+    else { refresh(); reveal(); }
+    updatePlayback();
+    wake();
+  });
+  window.addEventListener('online', () => {
+    refresh();
+    if (!current) show(adjacent(1));
+  });
+  window.addEventListener('pagehide', () => { if (lock) lock.release().catch(() => {}); });
+  window.addEventListener('pageshow', wake);
+  tick();
+  reveal();
+  show(playlist[0]);
+  refresh();
+  setInterval(refreshStats, 15 * 60 * 1000);
+  setInterval(refreshPhotos, 60 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
